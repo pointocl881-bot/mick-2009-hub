@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>mick_2009 HUB | Official Store</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090909;color:#fff;
+ font-family:Arial,sans-serif;
+}
+a{color:inherit;text-decoration:none}
+header{
+ background:#101010;border-bottom:1px solid #292929;
+ padding:17px 6%;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:15px;
+ position:sticky;top:0;z-index:100;
+}
+.logo{font-size:20px;font-weight:900;letter-spacing:1px}
+.logo span{color:#888}
+.nav{display:flex;gap:20px;font-size:13px;color:#bbb}
+.hero{
+ padding:65px 20px;text-align:center;
+ background:radial-gradient(ellipse at top,#303030,#090909 70%);
+}
+.hero small{color:#aaa;letter-spacing:3px}
+.hero h1{font-size:clamp(30px,6vw,55px);margin:15px 0}
+.hero p{color:#aaa;font-size:14px;line-height:1.8}
+.hero button{
+ padding:13px 25px;background:#fff;color:#000;
+ border:0;border-radius:8px;font-weight:bold;cursor:pointer;
+}
+.container{max-width:1100px;margin:auto;padding:35px 17px}
+.section-head{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:10px;margin-bottom:20px;
+}
+.section-head h2{font-size:21px}
+.search{
+ background:#171717;border:1px solid #333;
+ color:white;padding:12px;border-radius:8px;
+ width:190px;max-width:48%;
+}
+.categories{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:22px}
+.category{
+ background:#191919;border:1px solid #333;
+ color:#ccc;padding:9px 15px;border-radius:20px;
+ font-size:12px;cursor:pointer;
+}
+.category.active{background:white;color:black}
+.products{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:17px;
+}
+.card{
+ background:#151515;border:1px solid #303030;
+ border-radius:13px;padding:11px;overflow:hidden;
+ transition:.2s;
+}
+.card:hover{border-color:#888;transform:translateY(-3px)}
+.card img{
+ width:100%;aspect-ratio:1/1;object-fit:cover;
+ border-radius:9px;background:#080808;
+}
+.card h3{font-size:15px;margin:12px 0 7px}
+.card p{font-size:12px;color:#999;min-height:30px}
+.tag{
+ display:inline-block;background:#242424;color:#ccc;
+ padding:5px 9px;border-radius:5px;font-size:10px;
+ margin-bottom:10px;
+}
+.card button{
+ width:100%;padding:11px;border:0;border-radius:7px;
+ background:#fff;color:#000;font-weight:bold;cursor:pointer;
+}
+.card button:hover{background:#ccc}
+.empty{display:none;color:#999;text-align:center;padding:30px}
+footer{
+ border-top:1px solid #292929;
+ background:#101010;text-align:center;
+ padding:35px 15px;color:#aaa;
+}
+footer h2{color:white}
+.contact{
+ display:flex;justify-content:center;gap:10px;
+ flex-wrap:wrap;margin:20px 0;
+}
+.contact a{
+ border:1px solid #444;padding:12px 18px;
+ border-radius:8px;font-size:13px;
+}
+.contact a:hover{background:white;color:black}
+.modal{
+ display:none;position:fixed;inset:0;z-index:500;
+ background:#000e;padding:15px;
+ align-items:center;justify-content:center;
+}
+.modal-box{
+ width:100%;max-width:480px;max-height:90vh;
+ overflow-y:auto;background:#171717;
+ border:1px solid #444;border-radius:15px;padding:18px;
+}
+.modal-box img{
+ width:100%;max-height:260px;object-fit:contain;
+ border-radius:9px;background:#080808;
+}
+.close{
+ background:#333;color:white;border:0;
+ padding:9px 14px;border-radius:7px;cursor:pointer;
+ margin-bottom:12px;
+}
+.info{color:#bbb;font-size:13px;line-height:2}
+.script{
+ width:100%;min-height:100px;resize:vertical;
+ background:#080808;color:#eee;border:1px solid #444;
+ border-radius:8px;padding:12px;font:12px monospace;
+ margin:10px 0;
+}
+.action{
+ display:block;width:100%;padding:12px;
+ border:0;border-radius:8px;background:white;
+ color:black;font-weight:bold;cursor:pointer;
+ margin-top:9px;text-align:center;
+}
+.secondary{background:#333;color:white}
+@media(max-width:450px){
+ header{padding:14px}
+ .nav{gap:10px;font-size:11px}
+ .logo{font-size:16px}
+ .products{gap:10px}
+ .card{padding:8px}
+ .card h3{font-size:13px}
+ .card p{font-size:11px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">mick_2009 <span>HUB</span></div>
+ <nav class="nav">
+  <a href="#">หน้าแรก</a>
+  <a href="#store">สินค้า</a>
+  <a href="#contact">ติดต่อ</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <small>OFFICIAL DIGITAL STORE</small>
+ <h1>mick_2009 HUB</h1>
+ <p>
+  ศูนย์รวมสคริปต์และแอปพลิเคชัน<br>
+  ดาวน์โหลดและใช้งานได้ในที่เดียว
+ </p>
+ <button onclick="document.getElementById('store').scrollIntoView({behavior:'smooth'})">
+  เลือกชมสินค้า
+ </button>
+</section>
+
+<main class="container" id="store">
+ <div class="section-head">
+  <h2>สินค้าในร้าน</h2>
+  <input class="search" id="search" placeholder="ค้นหาสินค้า...">
+ </div>
+
+ <div class="categories">
+  <button class="category active" data-cat="all">ทั้งหมด</button>
+  <button class="category" data-cat="script">สคริปต์</button>
+  <button class="category" data-cat="app">แอปพลิเคชัน</button>
+ </div>
+
+ <div class="products" id="products">
+
+  <article class="card" data-cat="script" data-name="mick_2009 ADMIN SCRIPT">
+   <img src="https://i.postimg.cc/SKw9m0vZ/Screenshot-2026-12-15-13-34-10-558-com-roblox-client.jpg" alt="Admin Script">
+   <span class="tag">ROBLOX SCRIPT</span>
+   <h3>mick_2009 ADMIN SCRIPT</h3>
+   <p>สคริปต์รวมคำสั่งและฟังก์ชันต่าง ๆ</p>
+   <button onclick="openProduct('admin')">ดูรายละเอียดเพิ่มเติม</button>
+  </article>
+
+  <article class="card" data-cat="script" data-name="เช็คชื่อโมเดลสิ่งของ">
+   <img src="https://i.postimg.cc/t4QbhpMh/Screenshot-2026-12-16-17-48-17-770-com-roblox-client.jpg" alt="Model Check">
+   <span class="tag">ROBLOX SCRIPT</span>
+   <h3>เช็คชื่อโมเดลสิ่งของ</h3>
+   <p>เครื่องมือสำหรับตรวจสอบชื่อโมเดลสิ่งของ</p>
+   <button onclick="openProduct('model')">ดูรายละเอียดเพิ่มเติม</button>
+  </article>
+
+  <article class="card" data-cat="app" data-name="VEXCRYPT">
+   <img src="https://i.postimg.cc/W13yFK23/Screenshot-2026-12-16-17-55-30-650-com-com-vexcrypt-app.jpg" alt="VEXCRYPT">
+   <span class="tag">APPLICATION</span>
+   <h3>VEXCRYPT v1.0.0</h3>
+   <p>แอปพลิเคชันสำหรับย่อสคริปต์ Roblox</p>
+   <button onclick="openProduct('vex')">ดูรายละเอียดเพิ่มเติม</button>
+  </article>
+
+ </div>
+ <div class="empty" id="empty">ไม่พบสินค้าที่ค้นหา</div>
+</main>
+
+<footer id="contact">
+ <h2>mick_2009 HUB</h2>
+ <p>OFFICIAL COMMUNITY & SUPPORT</p>
+ <div class="contact">
+  <a href="https://t.me/mick_2009" target="_blank">✈ TELEGRAM</a>
+  <a href="https://discord.gg/Ma2gHq7fBp" target="_blank">◈ DISCORD</a>
+ </div>
+ <p style="font-size:11px">© 2026 mick_2009 HUB. All Rights Reserved.</p>
+</footer>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeProduct()">
+ <div class="modal-box">
+  <button class="close" onclick="closeProduct()">✕ ปิดหน้าต่าง</button>
+  <div id="modalContent"></div>
+ </div>
+</div>
+
+<script>
+const productsData = {
+ admin:{
+  name:"mick_2009 ADMIN SCRIPT",
+  image:"https://i.postimg.cc/SKw9m0vZ/Screenshot-2026-12-15-13-34-10-558-com-roblox-client.jpg",
+  type:"ROBLOX SCRIPT",
+  status:"ใช้งานได้ปกติ",
+  map:"ทุกแมพ",
+  key:"ไม่มี",
+  date:"15/12/2569",
+  features:[
+   "Fly / CFly / VFly",
+   "Noclip / Infinite Jump / Float",
+   "ESP Line / Box / Name / Health / Distance",
+   "Chams",
+   "Goto / Follow / Attach",
+   "SaveSP / Warp / SmoothTP",
+   "Anti AFK / Auto Rejoin",
+   "Full Bright / Clear Sky",
+   "ปรับ WalkSpeed และ JumpPower"
+  ],
+  script:'loadstring(game:HttpGet("https://raw.githubusercontent.com/pointocl881-bot/mick/main/loader.lua"))()'
+ },
+ model:{
+  name:"เช็คชื่อโมเดลสิ่งของ",
+  image:"https://i.postimg.cc/t4QbhpMh/Screenshot-2026-12-16-17-48-17-770-com-roblox-client.jpg",
+  type:"ROBLOX SCRIPT",
+  status:"ใช้งานได้ปกติ",
+  map:"ทุกแมพ",
+  key:"ไม่มี",
+  script:"loadstring(game:HttpGet('https://pastefy.app/HoN7aUdc/raw'))()"
+ },
+ vex:{
+  name:"VEXCRYPT v1.0.0",
+  image:"https://i.postimg.cc/W13yFK23/Screenshot-2026-12-16-17-55-30-650-com-com-vexcrypt-app.jpg",
+  type:"APPLICATION",
+  description:"แอปพลิเคชันสำหรับย่อสคริปต์ Roblox",
+  link:"https://www.mediafire.com/file/veehm19g4z1i4x6/VEXCRYPT_v1.0.0.apk/file"
+ }
+};
+
+function openProduct(id){
+ const p=productsData[id];
+ let html=`
+  <img src="${p.image}" alt="">
+  <h2>${p.name}</h2>
+  <span class="tag">${p.type}</span>
+ `;
+ if(p.status){
+  html+=`
+   <div class="info">
+    <div>สถานะ: <b style="color:#a5efae">${p.status}</b></div>
+    <div>แมพ: ${p.map}</div>
+    <div>ระบบคีย์: ${p.key}</div>
+    ${p.date?`<div>อัปเดท: ${p.date}</div>`:""}
+   </div>
+  `;
+  if(p.features){
+   html+=`<h3>รายละเอียดฟังก์ชัน</h3><div class="info">`;
+   p.features.forEach(x=>html+=`• ${x}<br>`);
+   html+="</div>";
+  }
+  html+=`
+   <h3>Script</h3>
+   <textarea class="script" id="scriptText" readonly>${p.script}</textarea>
+   <button class="action" onclick="copyScript()">คัดลอก Script</button>
+  `;
+ }else{
+  html+=`
+   <p class="info">${p.description}</p>
+   <a class="action" href="${p.link}" target="_blank" rel="noopener">ดาวน์โหลดแอปพลิเคชัน</a>
+  `;
+ }
+ document.getElementById("modalContent").innerHTML=html;
+ document.getElementById("modal").style.display="flex";
+}
+function closeProduct(){
+ document.getElementById("modal").style.display="none";
+}
+async function copyScript(){
+ const box=document.getElementById("scriptText");
+ try{
+  await navigator.clipboard.writeText(box.value);
+  alert("คัดลอก Script สำเร็จ!");
+ }catch(e){
+  box.select();
+  const ok=document.execCommand("copy");
+  alert(ok?"คัดลอก Script สำเร็จ!":"กรุณาเลือกและคัดลอกข้อความเอง");
+ }
+}
+
+document.getElementById("search").addEventListener("input",filterProducts);
+
+let selectedCategory="all";
+document.querySelectorAll(".category").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll(".category").forEach(x=>x.classList.remove("active"));
+  btn.classList.add("active");
+  selectedCategory=btn.dataset.cat;
+  filterProducts();
+ });
+});
+
+function filterProducts(){
+ const q=document.getElementById("search").value.toLowerCase();
+ let count=0;
+ document.querySelectorAll(".card").forEach(card=>{
+  const matchName=card.dataset.name.toLowerCase().includes(q);
+  const matchCategory=selectedCategory==="all"||card.dataset.cat===selectedCategory;
+  card.style.display=matchName&&matchCategory?"block":"none";
+  if(matchName&&matchCategory)count++;
+ });
+ document.getElementById("empty").style.display=count?"none":"block";
+}
+</script>
+
+</body>
+</html>
