@@ -128,6 +128,21 @@ footer h2{color:white}
  margin-top:9px;text-align:center;
 }
 .secondary{background:#333;color:white}
+.device-group{
+ background:#101010;border:1px solid #333;
+ border-radius:9px;padding:12px;margin:12px 0;
+}
+.device-group h4{
+ margin:0 0 9px;color:#fff;font-size:14px;
+ border-bottom:1px solid #333;padding-bottom:8px;
+}
+.device-list{
+ color:#bbb;font-size:12px;line-height:1.9;
+}
+.device-note{
+ color:#888;font-size:11px;line-height:1.7;
+ margin-top:12px;
+}
 @media(max-width:450px){
  header{padding:14px}
  .nav{gap:10px;font-size:11px}
@@ -201,6 +216,22 @@ footer h2{color:white}
    <button onclick="openProduct('vex')">ดูรายละเอียดเพิ่มเติม</button>
   </article>
 
+  <article class="card" data-cat="app" data-name="GhostLock แปลไทย mick_2009">
+   <img src="https://i.postimg.cc/GpXDcN6P/Screenshot-2026-12-17-01-27-33-667-com-ghostlock-app.jpg" alt="GhostLock">
+   <span class="tag">APPLICATION</span>
+   <h3>GhostLock แปลไทย</h3>
+   <p>GhostLock เวอร์ชันแปลไทย โดย mick_2009</p>
+   <button onclick="openProduct('ghostlock')">ดูรายละเอียดเพิ่มเติม</button>
+  </article>
+
+  <article class="card" data-cat="app" data-name="KernelSU">
+   <img src="https://i.postimg.cc/KzZ5fwgW/Screenshot-2026-12-17-01-50-29-726-me-weishu-kernelsu.jpg" alt="KernelSU">
+   <span class="tag">APPLICATION</span>
+   <h3>KernelSU</h3>
+   <p>แอปจัดการสิทธิ์ Root ระดับ Kernel</p>
+   <button onclick="openProduct('kernelsu')">ดูรายละเอียดเพิ่มเติม</button>
+  </article>
+
  </div>
  <div class="empty" id="empty">ไม่พบสินค้าที่ค้นหา</div>
 </main>
@@ -260,6 +291,139 @@ const productsData = {
   type:"APPLICATION",
   description:"แอปพลิเคชันสำหรับย่อสคริปต์ Roblox",
   link:"https://www.mediafire.com/file/veehm19g4z1i4x6/VEXCRYPT_v1.0.0.apk/file"
+ },
+ ghostlock:{
+  name:"GhostLock แปลไทย โดย mick_2009",
+  image:"https://i.postimg.cc/GpXDcN6P/Screenshot-2026-12-17-01-27-33-667-com-ghostlock-app.jpg",
+  type:"APPLICATION",
+  description:"GhostLock เวอร์ชันแปลไทย โดย mick_2009",
+  link:"https://www.mediafire.com/file/1c8en8vf99r68m9/GhostLock.apk/file",
+  details:[
+   "ชื่อแอป: GhostLock แปลไทย",
+   "ประเภท: แอป Exploit Kernel สำหรับ Temporary Root",
+   "เวอร์ชันต้นฉบับ: GhostLock (Open Source)",
+   "เวอร์ชันแปลไทย: แปลโดย mick_2009",
+   "แพลตฟอร์ม: Android 12 ขึ้นไป (arm64-v8a)",
+   "สถานะ: ฟรี (Open Source)"
+  ],
+  explanation:"GhostLock คือเครื่องมือที่ใช้ช่องโหว่ใน Linux Kernel เพื่อสร้างสิทธิ์ Root ชั่วคราว (Temporary Root) โดยไม่ต้องปลดล็อก Bootloader หรือแฟลช Magisk/KernelSU ตัวแอปจะทำงานผ่าน Child Process ที่ถูกแยกออกมา",
+  features:[
+   "Temporary Root: ได้สิทธิ์ Root ชั่วคราวโดยไม่ต้องปลด Bootloader",
+   "ไม่ต้องใช้ Bootloader Unlock: ทำงานได้บนเครื่องที่ Bootloader ยังล็อกอยู่ตามเงื่อนไข",
+   "Profile Ready: ตรวจสอบ Kernel อัตโนมัติและเลือก Profile ที่เหมาะสม",
+   "Safe Mode: ปิดโมดูลก่อนเริ่มการทำงาน",
+   "Shizuku Support: รองรับการทำงานผ่าน Shizuku",
+   "Debug Log: บันทึก Log การทำงานสำหรับตรวจสอบ"
+  ],
+  warnings:[
+   "Kernel offset ผิดพลาด อาจทำให้จอดำ เครื่องรีบูท หรือ Bootloop",
+   "ข้อมูลอาจสูญหาย ควรสำรองข้อมูลก่อนใช้งาน",
+   "ไม่ถาวร: สิทธิ์ Root จะหายไปเมื่อปิดเครื่อง",
+   "ไม่ใช่ทุกเครื่อง: ต้องมี Kernel Version ตรงกับ Profile ที่รองรับเท่านั้น"
+  ],
+  devices:{
+   "Xiaomi / Redmi / POCO":[
+    "Xiaomi Civi 5 Pro",
+    "REDMI K90",
+    "REDMI K90 4 Turbo",
+    "REDMI K90 Ultra",
+    "REDMI K90 Pro Max",
+    "REDMI K80 Pro",
+    "REDMI K80 Ultra",
+    "REDMI K80",
+    "REDMI Note 15 4G",
+    "REDMI Note 13 5G",
+    "Xiaomi 15",
+    "Xiaomi 15 Pro",
+    "Xiaomi 17",
+    "Xiaomi 17 Pro",
+    "Xiaomi 17 Pro Max",
+    "Xiaomi 17 Ultra",
+    "Xiaomi 17T",
+    "Xiaomi 13T",
+    "Xiaomi 14",
+    "Xiaomi Pad 7 Ultra",
+    "POCO F7",
+    "POCO X8 Pro",
+    "POCO X8 Pro Max",
+    "POCO M6 Pro 4G",
+    "POCO C85",
+    "Redmi 15C"
+   ],
+   "OnePlus / OPPO":[
+    "OnePlus 13",
+    "OnePlus 13 ACE 5 Pro",
+    "OnePlus 15",
+    "OnePlus 15T",
+    "OnePlus Pad 2",
+    "OPPO Find N5",
+    "OPPO Find X8",
+    "OPPO Find X8 Pro",
+    "OPPO Find X8 Ultra",
+    "OPPO Find X8s",
+    "OPPO Find X9",
+    "OPPO Find X9 Pro",
+    "OPPO Pad 4 Pro",
+    "OPPO Pad 5"
+   ],
+   "Samsung":[
+    "Galaxy S26",
+    "Galaxy S26+",
+    "Galaxy S26 Ultra",
+    "Galaxy S25 Ultra",
+    "Galaxy Z Fold7"
+   ],
+   "Other":[
+    "Honor Magic V5",
+    "Honor 400",
+    "Red Magic 10 Pro",
+    "Red Magic 11 Air",
+    "Red Magic 11 Pro",
+    "Red Magic Tablet 3 Pro",
+    "MEIZU 21 Note",
+    "Infinix Note 50s 5G",
+    "Infinix GT 30",
+    "Google Pixel 7",
+    "Google Pixel 9a",
+    "Zenfone 11 Ultra",
+    "TECNO POVA 7 4G",
+    "Lenovo Legion Y700 Wuji",
+    "Sony Xperia 1 IV"
+   ]
+  }
+ },
+ kernelsu:{
+  name:"KernelSU",
+  image:"https://i.postimg.cc/KzZ5fwgW/Screenshot-2026-12-17-01-50-29-726-me-weishu-kernelsu.jpg",
+  type:"APPLICATION",
+  description:"แอปจัดการสิทธิ์ Root ระดับ Kernel (Kernel-based Root Solution)",
+  link:"https://www.mediafire.com/file/0t0qy4xlemskwxt/KernelSU.apk/file",
+  details:[
+   "ชื่อแอป: KernelSU",
+   "ประเภท: แอปจัดการสิทธิ์ Root ระดับ Kernel (Kernel-based Root Solution)",
+   "แพลตฟอร์ม: Android 12 ขึ้นไป (arm64-v8a / x86_64)",
+   "สถานะ: ฟรี (Open Source)"
+  ],
+  explanation:"KernelSU คือโซลูชันการทำ Root สำหรับอุปกรณ์ Android ที่ทำงานในระดับ Kernel โดยตรง แตกต่างจาก Magisk ที่ทำงานในระดับ Userspace",
+  features:[
+   "Root ระดับ Kernel: จัดการสิทธิ์ Root จาก Kernel Space โดยตรง",
+   "App Profile: ควบคุมสิทธิ์ Root รายแอปได้อย่างละเอียด (กำหนด UID, กลุ่ม, ความสามารถ, SELinux)",
+   "ระบบโมดูล (Metamodules): รองรับโมดูลแบบ Systemless",
+   "รองรับ Zygisk: ผ่านโมดูล ZygiskNext",
+   "รองรับ Xposed: ผ่าน LSPosed + ZygiskNext",
+   "การจัดการ Root: มีตัวเลือกและแนวทางจัดการการตรวจจับ Root ทั้งนี้ผลลัพธ์ขึ้นอยู่กับแอปและระบบที่ใช้งาน"
+  ],
+  requirements:[
+   "Android: 12 ขึ้นไป (GKI 2.0)",
+   "Kernel: 5.10+ (สำหรับ GKI) หรือ 4.14+ (ต้องคอมไพล์ Kernel เอง)",
+   "สถาปัตยกรรม: arm64-v8a, x86_64",
+   "Bootloader: ต้องปลดล็อกได้"
+  ],
+  warnings:[
+   "Kernel เวอร์ชันใหม่ๆ อาจทำให้ KernelSU ทำงานล้มเหลวหรือเกิด Kernel Panic บน x86_64",
+   "การติดตั้งต้องปลดล็อก Bootloader และมีความเสี่ยงเรื่องประกันหลุด",
+   "ห้ามใช้ไฟล์ boot ที่ดัดแปลงจากคนอื่น ให้แพตช์จากเครื่องตัวเองเท่านั้น"
+  ]
  }
 };
 
@@ -270,6 +434,7 @@ function openProduct(id){
   <h2>${p.name}</h2>
   <span class="tag">${p.type}</span>
  `;
+
  if(p.status){
   html+=`
    <div class="info">
@@ -290,17 +455,100 @@ function openProduct(id){
    <button class="action" onclick="copyScript()">คัดลอก Script</button>
   `;
  }else{
+  html+=`<p class="info">${p.description}</p>`;
+
+  if(p.details){
+   html+=`
+    <h3>📌 ข้อมูล ${id==="ghostlock"?"GhostLock แปลไทย":"KernelSU"}</h3>
+    <div class="device-group">
+     <div class="device-list">
+      ${p.details.map(x=>"• "+x).join("<br>")}
+     </div>
+    </div>
+
+    <h3>คำอธิบาย</h3>
+    <p class="info">${p.explanation}</p>
+
+    <h3>ฟีเจอร์หลัก</h3>
+    <div class="device-group">
+     <div class="device-list">
+      ${p.features.map(x=>"• "+x).join("<br>")}
+     </div>
+    </div>
+   `;
+
+   if(p.requirements){
+    html+=`
+     <h3>เงื่อนไขที่รองรับ</h3>
+     <div class="device-group">
+      <div class="device-list">
+       ${p.requirements.map(x=>"• "+x).join("<br>")}
+      </div>
+     </div>
+    `;
+   }
+
+   html+=`
+    <h3>ข้อควรระวัง</h3>
+    <div class="device-group">
+     <div class="device-list">
+      ${p.warnings.map(x=>"• "+x).join("<br>")}
+     </div>
+    </div>
+   `;
+
+   if(id==="ghostlock"){
+    html+=`
+     <p class="device-note">
+      หมายเหตุ: GhostLock เป็นโอเพนซอร์ส (Open Source)
+      และเวอร์ชันแปลไทยนี้จัดทำโดย mick_2009
+     </p>
+    `;
+   }
+
+   if(id==="kernelsu"){
+    html+=`
+     <p class="device-note">
+      หมายเหตุ: ความเข้ากันได้ขึ้นอยู่กับเวอร์ชัน Kernel,
+      การตั้งค่าของอุปกรณ์ และเงื่อนไขของ Bootloader
+      ข้อมูลนี้เป็นรายละเอียดทั่วไป ไม่ใช่การรับรองว่าอุปกรณ์ทุกรุ่นจะรองรับ
+     </p>
+    `;
+   }
+  }
+
+  if(p.devices){
+   html+=`<h3>รุ่นที่รองรับ (ตามที่ระบุในแอป)</h3>`;
+   for(const [brand,models] of Object.entries(p.devices)){
+    html+=`
+     <div class="device-group">
+      <h4>${brand} (${models.length} รุ่น)</h4>
+      <div class="device-list">
+       ${models.map((model,index)=>(index+1)+". "+model).join("<br>")}
+      </div>
+     </div>
+    `;
+   }
+   html+=`
+    <p class="device-note">
+     รายชื่อรุ่นตามข้อมูลที่ระบุไว้ ความเข้ากันได้จริงขึ้นอยู่กับ Kernel Version และ Profile ของอุปกรณ์
+    </p>
+   `;
+  }
+
   html+=`
-   <p class="info">${p.description}</p>
    <a class="action" href="${p.link}" target="_blank" rel="noopener">ดาวน์โหลดแอปพลิเคชัน</a>
   `;
  }
+
  document.getElementById("modalContent").innerHTML=html;
  document.getElementById("modal").style.display="flex";
 }
+
 function closeProduct(){
  document.getElementById("modal").style.display="none";
 }
+
 async function copyScript(){
  const box=document.getElementById("scriptText");
  try{
