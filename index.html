@@ -1787,11 +1787,11 @@
 
             ${item.downloadUrl ? `
             <div class="download-box" style="margin-top: 20px;">
-              <button class="download-app-btn" id="downloadAppBtn" type="button" onclick="startDirectAppDownload('${item.downloadUrl}')">
+              <a class="download-app-btn" id="downloadAppBtn" href="${item.downloadUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;" onclick="startDirectAppDownload('${item.downloadUrl}')">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
                 ดาวน์โหลดแอป
-              </button>
-              <div class="download-note" id="downloadStatusNote">กดปุ่มเพื่อเริ่มดาวน์โหลดไฟล์ APK โดยไม่เปลี่ยนหน้า</div>
+              </a>
+              <div class="download-note" id="downloadStatusNote">แตะปุ่มเพื่อเปิดหน้าดาวน์โหลด หรือ <a href="${item.downloadUrl}" target="_blank" rel="noopener noreferrer" style="color:#4ade80;text-decoration:underline;">เปิดลิงก์ตรง</a></div>
             </div>` : ""}
           </div>
         `;
@@ -1859,33 +1859,29 @@
       document.body.removeChild(ta);
     }
 
+    function copyDownloadLink(url) {
+      const btn = document.getElementById("copyLinkBtn");
+      const done = () => {
+        if (!btn) return;
+        const old = btn.innerHTML;
+        btn.innerHTML = "คัดลอกลิงก์แล้ว!";
+        setTimeout(() => { btn.innerHTML = old; }, 2000);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(url).then(done).catch(() => fallbackCopy(url, done));
+      } else {
+        fallbackCopy(url, done);
+      }
+    }
+
     function startDirectAppDownload(url) {
       const note = document.getElementById("downloadStatusNote");
       const btn = document.getElementById("downloadAppBtn");
-
-      // พยายามสั่งดาวน์โหลดผ่าน hidden iframe เพื่อไม่ให้หน้าเว็บเด้งออกจากหน้าปัจจุบัน
-      let dlFrame = document.getElementById("silentDownloadFrame");
-      if (!dlFrame) {
-        dlFrame = document.createElement("iframe");
-        dlFrame.id = "silentDownloadFrame";
-        dlFrame.style.display = "none";
-        document.body.appendChild(dlFrame);
-      }
-      dlFrame.src = url;
-
       if (btn) {
-        const originalHtml = btn.innerHTML;
-        btn.innerHTML = `
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-          กำลังเริ่มดาวน์โหลด...
-        `;
-        setTimeout(() => {
-          btn.innerHTML = originalHtml;
-        }, 2500);
+        btn.style.opacity = "0.9";
       }
-
       if (note) {
-        note.textContent = "ส่งคำสั่งดาวน์โหลดแล้ว (หากเบราว์เซอร์หรือ MediaFire บล็อก iframe ให้เปิดในแท็บดาวน์โหลดของเครื่อง)";
+        note.innerHTML = `กำลังเปิดหน้าดาวน์โหลด... หากยังไม่เปิดให้กด <a href="${url}" target="_blank" rel="noopener noreferrer" style="color:#4ade80;text-decoration:underline;">เปิดลิงก์ตรง</a>`;
       }
     }
 
