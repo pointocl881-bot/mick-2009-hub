@@ -44,9 +44,7 @@
       -webkit-touch-callout: default;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    html { scroll-behavior: smooth; }
 
     body {
       background-color: var(--bg);
@@ -61,1266 +59,268 @@
       background-size: 32px 32px;
     }
 
-    /* เอฟเฟคหิมะตกด้านหลัง + หิมะแตกกระจายตอนกด (60fps ไม่บังการกด) */
-    #snowCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.85;
-    }
+    #snowCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; opacity: 0.85; }
+    #burstCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 90; }
 
-    #burstCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 90;
-    }
-
-    /* ขอบตกแต่งรอบหน้าจอ 2 ชั้น ค่อยๆ โผล่ตอนเข้าเว็บ (60fps) */
     .web-edge-frame {
-      position: fixed;
-      inset: 6px;
-      border-radius: 22px;
+      position: fixed; inset: 6px; border-radius: 22px;
       border: 1px solid rgba(255, 255, 255, 0.09);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.12),
-        inset 0 -1px 0 rgba(239, 68, 68, 0.14),
-        0 0 0 6px rgba(7, 7, 9, 0.72);
-      pointer-events: none;
-      z-index: 60;
-      opacity: 0;
-      transform: scale(0.985);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -1px 0 rgba(239, 68, 68, 0.14), 0 0 0 6px rgba(7, 7, 9, 0.72);
+      pointer-events: none; z-index: 60; opacity: 0; transform: scale(0.985);
       will-change: transform, opacity;
       animation: frameAppear 0.9s var(--ease-spring) 0.05s forwards;
     }
+    @keyframes frameAppear { to { opacity: 1; transform: scale(1); } }
 
-    @keyframes frameAppear {
-      to {
-        opacity: 1;
-        transform: scale(1);
-      }
-    }
-
-    /* แถบเส้นเรืองแสงด้านบนสุดของเว็บ (GPU translate3d 60fps) */
     .top-edge-scanner {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 2px;
-      background: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(239, 68, 68, 0.75) 35%,
-        rgba(255, 255, 255, 0.98) 50%,
-        rgba(239, 68, 68, 0.75) 65%,
-        transparent 100%
-      );
+      position: fixed; top: 0; left: 0; width: 100%; height: 2px;
+      background: linear-gradient(90deg, transparent 0%, rgba(239, 68, 68, 0.75) 35%, rgba(255, 255, 255, 0.98) 50%, rgba(239, 68, 68, 0.75) 65%, transparent 100%);
       transform: translate3d(-100%, 0, 0);
       animation: edgeSweep 4.2s var(--ease-spring) 0.35s infinite;
-      pointer-events: none;
-      will-change: transform;
-      z-index: 65;
+      pointer-events: none; will-change: transform; z-index: 65;
     }
+    @keyframes edgeSweep { 0% { transform: translate3d(-100%, 0, 0); opacity: 0.35; } 45% { opacity: 1; } 100% { transform: translate3d(100%, 0, 0); opacity: 0.35; } }
 
-    @keyframes edgeSweep {
-      0%   { transform: translate3d(-100%, 0, 0); opacity: 0.35; }
-      45%  { opacity: 1; }
-      100% { transform: translate3d(100%, 0, 0); opacity: 0.35; }
-    }
+    .ambient-bg { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    .glow-orb { position: absolute; border-radius: 50%; filter: blur(82px); opacity: 0; will-change: transform, opacity; }
+    .glow-orb.one { width: 340px; height: 340px; top: -110px; left: 50%; margin-left: -170px; background: radial-gradient(circle, rgba(255, 255, 255, 0.52), transparent 70%); animation: orbOneEnter 1s ease forwards, floatOne 14s ease-in-out 1s infinite alternate; }
+    .glow-orb.two { width: 300px; height: 300px; top: 18%; right: -85px; background: radial-gradient(circle, rgba(239, 68, 68, 0.58), transparent 70%); animation: orbTwoEnter 1.2s ease 0.15s forwards, floatTwo 18s ease-in-out 1.3s infinite alternate; }
+    @keyframes orbOneEnter { to { opacity: 0.24; } }
+    @keyframes orbTwoEnter { to { opacity: 0.24; } }
+    @keyframes floatOne { from { transform: translate3d(-24px, 0, 0) scale(1); } to { transform: translate3d(24px, 28px, 0) scale(1.12); } }
+    @keyframes floatTwo { from { transform: translate3d(0, -18px, 0) scale(0.95); } to { transform: translate3d(-36px, 40px, 0) scale(1.15); } }
 
-    /* GPU Ambient Glow Blobs */
-    .ambient-bg {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 0;
-    }
+    .pop-in { opacity: 0; transform: translate3d(0, 18px, 0); will-change: transform, opacity; animation: popInSmooth 0.72s var(--ease-spring) forwards; }
+    @keyframes popInSmooth { to { opacity: 1; transform: translate3d(0, 0, 0); } }
 
-    .glow-orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(82px);
-      opacity: 0;
-      will-change: transform, opacity;
-    }
+    .page-view { position: relative; z-index: 1; transition: opacity 0.3s ease, transform 0.35s var(--ease-spring); will-change: opacity, transform; }
+    .page-view.hidden { display: none; opacity: 0; transform: translate3d(0, 14px, 0); }
+    .page-view.entering { animation: pageEnter 0.38s var(--ease-spring) forwards; }
+    @keyframes pageEnter { from { opacity: 0; transform: translate3d(0, 16px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
 
-    .glow-orb.one {
-      width: 340px;
-      height: 340px;
-      top: -110px;
-      left: 50%;
-      margin-left: -170px;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.52), transparent 70%);
-      animation: orbOneEnter 1s ease forwards, floatOne 14s ease-in-out 1s infinite alternate;
-    }
-
-    .glow-orb.two {
-      width: 300px;
-      height: 300px;
-      top: 18%;
-      right: -85px;
-      background: radial-gradient(circle, rgba(239, 68, 68, 0.58), transparent 70%);
-      animation: orbTwoEnter 1.2s ease 0.15s forwards, floatTwo 18s ease-in-out 1.3s infinite alternate;
-    }
-
-    @keyframes orbOneEnter {
-      to { opacity: 0.24; }
-    }
-
-    @keyframes orbTwoEnter {
-      to { opacity: 0.24; }
-    }
-
-    @keyframes floatOne {
-      from { transform: translate3d(-24px, 0, 0) scale(1); }
-      to   { transform: translate3d(24px, 28px, 0) scale(1.12); }
-    }
-
-    @keyframes floatTwo {
-      from { transform: translate3d(0, -18px, 0) scale(0.95); }
-      to   { transform: translate3d(-36px, 40px, 0) scale(1.15); }
-    }
-
-    /* คลาสสำหรับให้ทุกองค์ประกอบค่อยๆ โผล่ขึ้นมาตอนเข้าเว็บ */
-    .pop-in {
-      opacity: 0;
-      transform: translate3d(0, 18px, 0);
-      will-change: transform, opacity;
-      animation: popInSmooth 0.72s var(--ease-spring) forwards;
-    }
-
-    @keyframes popInSmooth {
-      to {
-        opacity: 1;
-        transform: translate3d(0, 0, 0);
-      }
-    }
-
-    /* View Switching (60fps) */
-    .page-view {
-      position: relative;
-      z-index: 1;
-      transition: opacity 0.3s ease, transform 0.35s var(--ease-spring);
-      will-change: opacity, transform;
-    }
-
-    .page-view.hidden {
-      display: none;
-      opacity: 0;
-      transform: translate3d(0, 14px, 0);
-    }
-
-    .page-view.entering {
-      animation: pageEnter 0.38s var(--ease-spring) forwards;
-    }
-
-    @keyframes pageEnter {
-      from { opacity: 0; transform: translate3d(0, 16px, 0); }
-      to   { opacity: 1; transform: translate3d(0, 0, 0); }
-    }
-
-    /* Navbar */
     .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 20px;
-      background: rgba(7, 7, 9, 0.75);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 20px; background: rgba(7, 7, 9, 0.75); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       box-shadow: inset 0 -1px 0 rgba(239, 68, 68, 0.18), 0 8px 24px rgba(0, 0, 0, 0.35);
-      opacity: 0;
-      transform: translate3d(0, -14px, 0);
-      will-change: transform, opacity;
+      opacity: 0; transform: translate3d(0, -14px, 0); will-change: transform, opacity;
       animation: navDrop 0.65s var(--ease-spring) 0.04s forwards;
     }
+    @keyframes navDrop { to { transform: translate3d(0, 0, 0); opacity: 1; } }
 
-    @keyframes navDrop {
-      to { transform: translate3d(0, 0, 0); opacity: 1; }
-    }
+    .brand { font-family: 'Space Grotesk', sans-serif; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+    .brand span { color: var(--text-muted); font-weight: 500; }
+    .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px var(--accent); animation: pulseDot 2.2s ease-in-out infinite; }
+    @keyframes pulseDot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.38); opacity: 0.65; } }
 
-    .brand {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: #fff;
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .nav-links { display: flex; gap: 16px; font-size: 0.88rem; }
+    .nav-links a { position: relative; color: var(--text-muted); text-decoration: none; transition: color 0.25s ease; }
+    .nav-links a::after { content: ""; position: absolute; left: 0; bottom: -4px; width: 100%; height: 1.5px; background: linear-gradient(90deg, #fff, var(--accent)); transform: scaleX(0); transform-origin: right; transition: transform 0.28s var(--ease-spring); }
+    .nav-links a:hover, .nav-links a:active { color: #fff; }
+    .nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
 
-    .brand span {
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-
-    .brand-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 14px var(--accent);
-      animation: pulseDot 2.2s ease-in-out infinite;
-    }
-
-    @keyframes pulseDot {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.38); opacity: 0.65; }
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 16px;
-      font-size: 0.88rem;
-    }
-
-    .nav-links a {
-      position: relative;
-      color: var(--text-muted);
-      text-decoration: none;
-      transition: color 0.25s ease;
-    }
-
-    .nav-links a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: -4px;
-      width: 100%;
-      height: 1.5px;
-      background: linear-gradient(90deg, #fff, var(--accent));
-      transform: scaleX(0);
-      transform-origin: right;
-      transition: transform 0.28s var(--ease-spring);
-    }
-
-    .nav-links a:hover,
-    .nav-links a:active {
-      color: #fff;
-    }
-
-    .nav-links a:hover::after {
-      transform: scaleX(1);
-      transform-origin: left;
-    }
-
-    /* Detail Page */
-    .detail-page {
-      min-height: 100vh;
-      max-width: 760px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      padding: 20px 18px 54px;
-    }
-
+    .detail-page { min-height: 100vh; max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; padding: 20px 18px 54px; }
     .back-btn {
-      position: relative;
-      overflow: hidden;
-      align-self: flex-start;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: 13px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      position: relative; overflow: hidden; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: 13px; border: 1px solid rgba(255, 255, 255, 0.2);
       background: linear-gradient(180deg, rgba(24, 24, 31, 0.92), rgba(14, 14, 18, 0.92));
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: #ffffff;
+      font-family: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 8px 20px rgba(0, 0, 0, 0.35);
       transition: transform 0.22s var(--ease-bounce), background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
-      will-change: transform;
     }
-
-    .back-btn:hover {
-      border-color: rgba(239, 68, 68, 0.55);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 24px rgba(239, 68, 68, 0.16);
-      transform: translate3d(-2px, 0, 0);
-    }
-
-    .back-btn:active {
-      transform: scale(0.94);
-    }
-
-    .back-btn svg {
-      width: 18px;
-      height: 18px;
-      transition: transform 0.22s var(--ease-spring);
-    }
-
-    .back-btn:hover svg {
-      transform: translate3d(-4px, 0, 0);
-    }
+    .back-btn:hover { border-color: rgba(239, 68, 68, 0.55); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 10px 24px rgba(239, 68, 68, 0.16); transform: translate3d(-2px, 0, 0); }
+    .back-btn:active { transform: scale(0.94); }
+    .back-btn svg { width: 18px; height: 18px; transition: transform 0.22s var(--ease-spring); }
+    .back-btn:hover svg { transform: translate3d(-4px, 0, 0); }
 
     .detail-image-frame {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      margin-top: 20px;
-      border-radius: 18px;
+      width: 100%; aspect-ratio: 16 / 9; margin-top: 20px; border-radius: 18px;
       border: 1.5px solid rgba(255, 255, 255, 0.18);
-      background:
-        radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.06) 0%, transparent 65%),
-        rgba(17, 17, 22, 0.94);
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.15),
-        inset 0 -1px 0 rgba(239, 68, 68, 0.16),
-        0 18px 42px rgba(0, 0, 0, 0.5);
-      transition: border-color 0.25s ease;
+      background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.06) 0%, transparent 65%), rgba(17, 17, 22, 0.94);
+      overflow: hidden; display: flex; align-items: center; justify-content: center;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), inset 0 -1px 0 rgba(239, 68, 68, 0.16), 0 18px 42px rgba(0, 0, 0, 0.5);
     }
-
-    .detail-image-frame:hover {
-      border-color: rgba(239, 68, 68, 0.65);
-    }
-
-    .detail-image-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .detail-image-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .detail-card {
-      margin-top: 18px;
-      background: rgba(17, 17, 22, 0.92);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px 18px;
+      margin-top: 18px; background: rgba(17, 17, 22, 0.92); border: 1px solid var(--border);
+      border-radius: 18px; padding: 20px 18px;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 14px 36px rgba(0, 0, 0, 0.45);
     }
+    .detail-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .detail-title { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; color: #fff; }
+    .detail-meta-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
+    @media (max-width: 480px) { .detail-meta-grid { grid-template-columns: 1fr; } }
+    .meta-box { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 12px; padding: 11px 13px; }
+    .meta-label { font-size: 0.72rem; color: var(--text-muted); margin-bottom: 4px; }
+    .meta-value { font-size: 0.9rem; font-weight: 600; color: #fff; display: flex; align-items: center; gap: 7px; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 10px rgba(34, 197, 94, 0.85); display: inline-block; }
+    .detail-section-title { font-size: 0.95rem; font-weight: 700; color: #fff; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
 
-    .detail-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
+    .feature-list { list-style: none; display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 20px; }
+    @media (min-width: 600px) { .feature-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .feature-item { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 11px; padding: 9px 12px; font-size: 0.84rem; color: #e5e7eb; display: flex; align-items: center; gap: 8px; }
+    .feature-bullet { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; box-shadow: 0 0 8px var(--accent); }
 
-    .detail-title {
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: #fff;
-    }
-
-    .detail-meta-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    @media (max-width: 480px) {
-      .detail-meta-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .meta-box {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      padding: 11px 13px;
-    }
-
-    .meta-label {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    .meta-value {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 10px rgba(34, 197, 94, 0.85);
-      display: inline-block;
-    }
-
-    .detail-section-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .feature-list {
-      list-style: none;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-
-    @media (min-width: 600px) {
-      .feature-list {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    .feature-item {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 11px;
-      padding: 9px 12px;
-      font-size: 0.84rem;
-      color: #e5e7eb;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .feature-bullet {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-      flex-shrink: 0;
-      box-shadow: 0 0 8px var(--accent);
-    }
-
-    /* กล่องโชว์สคริปต์ + ปุ่มคัดลอก */
-    .script-box {
-      background: #09090d;
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      border-radius: 14px;
-      padding: 14px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    }
-
-    .script-code-area {
-      font-family: 'Space Grotesk', monospace;
-      font-size: 0.8rem;
-      line-height: 1.5;
-      color: #fca5a5;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 10px;
-      padding: 12px;
-      word-break: break-all;
-      margin-bottom: 12px;
-    }
-
+    .script-box { background: #09090d; border: 1px solid rgba(239, 68, 68, 0.35); border-radius: 14px; padding: 14px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06); }
+    .script-code-area { font-family: 'Space Grotesk', monospace; font-size: 0.8rem; line-height: 1.5; color: #fca5a5; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 10px; padding: 12px; word-break: break-all; margin-bottom: 12px; }
     .copy-script-btn {
-      width: 100%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 16px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      background: linear-gradient(180deg, #ffffff 0%, #e5e7eb 100%);
-      color: #09090b;
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
+      width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 16px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.85);
+      background: linear-gradient(180deg, #ffffff 0%, #e5e7eb 100%); color: #09090b;
+      font-family: inherit; font-size: 0.88rem; font-weight: 700; cursor: pointer;
       transition: transform 0.2s var(--ease-bounce), box-shadow 0.2s ease, background 0.2s ease;
     }
+    .copy-script-btn:hover { transform: translate3d(0, -1.5px, 0); box-shadow: 0 10px 24px rgba(255, 255, 255, 0.18); }
+    .copy-script-btn:active { transform: scale(0.96); }
+    .copy-script-btn.copied { background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%); border-color: #4ade80; color: #ffffff; }
+    .copy-script-btn svg { width: 17px; height: 17px; }
 
-    .copy-script-btn:hover {
-      transform: translate3d(0, -1.5px, 0);
-      box-shadow: 0 10px 24px rgba(255, 255, 255, 0.18);
-    }
-
-    .copy-script-btn:active {
-      transform: scale(0.96);
-    }
-
-    .copy-script-btn.copied {
-      background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
-      border-color: #4ade80;
-      color: #ffffff;
-    }
-
-    .copy-script-btn svg {
-      width: 17px;
-      height: 17px;
-    }
-
-    /* ปุ่มดาวน์โหลดแอป */
-    .download-box {
-      background: #09090d;
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      border-radius: 14px;
-      padding: 14px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    }
-
+    .download-box { background: #09090d; border: 1px solid rgba(34, 197, 94, 0.35); border-radius: 14px; padding: 14px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06); }
     .download-app-btn {
-      width: 100%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      padding: 13px 16px;
-      border-radius: 12px;
-      border: 1px solid rgba(74, 222, 128, 0.65);
-      background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
+      width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 13px 16px; border-radius: 12px; border: 1px solid rgba(74, 222, 128, 0.65);
+      background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%); color: #ffffff;
+      font-family: inherit; font-size: 0.92rem; font-weight: 700; cursor: pointer;
       box-shadow: 0 8px 22px rgba(34, 197, 94, 0.25);
       transition: transform 0.2s var(--ease-bounce), box-shadow 0.2s ease, filter 0.2s ease;
     }
+    .download-app-btn:hover { transform: translate3d(0, -1.5px, 0); box-shadow: 0 12px 26px rgba(34, 197, 94, 0.36); filter: brightness(1.04); }
+    .download-app-btn:active { transform: scale(0.96); }
+    .download-app-btn svg { width: 18px; height: 18px; }
+    .download-note { margin-top: 9px; font-size: 0.76rem; color: var(--text-muted); text-align: center; }
 
-    .download-app-btn:hover {
-      transform: translate3d(0, -1.5px, 0);
-      box-shadow: 0 12px 26px rgba(34, 197, 94, 0.36);
-      filter: brightness(1.04);
-    }
+    .rich-section { margin-top: 16px; padding: 14px; border-radius: 14px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); }
+    .rich-section.warning { background: rgba(239, 68, 68, 0.07); border-color: rgba(239, 68, 68, 0.35); }
+    .rich-section-title { font-size: 0.96rem; font-weight: 700; color: #fff; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+    .rich-section.warning .rich-section-title { color: #fca5a5; }
+    .rich-text { font-size: 0.86rem; line-height: 1.65; color: #d4d4d8; }
+    .rich-list { list-style: none; display: flex; flex-direction: column; gap: 7px; margin: 0; padding: 0; }
+    .rich-list li { font-size: 0.84rem; line-height: 1.5; color: #e5e7eb; display: flex; align-items: flex-start; gap: 8px; }
+    .rich-list li .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-top: 7px; flex-shrink: 0; }
 
-    .download-app-btn:active {
-      transform: scale(0.96);
-    }
+    .device-group { margin-top: 12px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.08); background: rgba(9, 9, 13, 0.72); overflow: hidden; }
+    .device-group-header { padding: 10px 13px; font-size: 0.86rem; font-weight: 700; color: #fff; background: rgba(255, 255, 255, 0.04); border-bottom: 1px solid rgba(255, 255, 255, 0.07); display: flex; justify-content: space-between; align-items: center; }
+    .device-count { font-size: 0.72rem; color: #fca5a5; background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.3); padding: 2px 8px; border-radius: 999px; }
+    .device-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; padding: 11px 13px; }
+    @media (max-width: 520px) { .device-grid { grid-template-columns: 1fr; } }
+    .device-item { font-size: 0.8rem; color: #d4d4d8; line-height: 1.45; padding: 4px 0; }
+    .device-item span.num { color: #9ca3af; margin-right: 4px; font-family: 'Space Grotesk', sans-serif; }
+    .note-box { margin-top: 12px; font-size: 0.8rem; line-height: 1.55; color: #a1a1aa; border-left: 3px solid rgba(239, 68, 68, 0.6); padding-left: 10px; }
 
-    .download-app-btn svg {
-      width: 18px;
-      height: 18px;
-    }
-
-    .download-note {
-      margin-top: 9px;
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      text-align: center;
-    }
-
-
-    /* GhostLock Rich Detail Styles */
-    .rich-section {
-      margin-top: 16px;
-      padding: 14px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .rich-section.warning {
-      background: rgba(239, 68, 68, 0.07);
-      border-color: rgba(239, 68, 68, 0.35);
-    }
-
-    .rich-section-title {
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .rich-section.warning .rich-section-title {
-      color: #fca5a5;
-    }
-
-    .rich-text {
-      font-size: 0.86rem;
-      line-height: 1.65;
-      color: #d4d4d8;
-    }
-
-    .rich-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      margin: 0;
-      padding: 0;
-    }
-
-    .rich-list li {
-      font-size: 0.84rem;
-      line-height: 1.5;
-      color: #e5e7eb;
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    .rich-list li .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-      margin-top: 7px;
-      flex-shrink: 0;
-    }
-
-    .device-group {
-      margin-top: 12px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      background: rgba(9, 9, 13, 0.72);
-      overflow: hidden;
-    }
-
-    .device-group-header {
-      padding: 10px 13px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: #fff;
-      background: rgba(255, 255, 255, 0.04);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .device-count {
-      font-size: 0.72rem;
-      color: #fca5a5;
-      background: rgba(239, 68, 68, 0.14);
-      border: 1px solid rgba(239, 68, 68, 0.3);
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-
-    .device-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6px 10px;
-      padding: 11px 13px;
-    }
-
-    @media (max-width: 520px) {
-      .device-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .device-item {
-      font-size: 0.8rem;
-      color: #d4d4d8;
-      line-height: 1.45;
-      padding: 4px 0;
-    }
-
-    .device-item span.num {
-      color: #9ca3af;
-      margin-right: 4px;
-      font-family: 'Space Grotesk', sans-serif;
-    }
-
-    .note-box {
-      margin-top: 12px;
-      font-size: 0.8rem;
-      line-height: 1.55;
-      color: #a1a1aa;
-      border-left: 3px solid rgba(239, 68, 68, 0.6);
-      padding-left: 10px;
-    }
-
-    /* Hero */
-    .hero {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 78px 20px 66px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
+    .hero { max-width: 960px; margin: 0 auto; padding: 78px 20px 66px; text-align: center; display: flex; flex-direction: column; align-items: center; }
     .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 16px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(255, 255, 255, 0.05);
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.05);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 6px 18px rgba(0, 0, 0, 0.25);
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #f3f4f6;
-      margin-bottom: 20px;
-      animation-delay: 0.12s;
+      font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: #f3f4f6; margin-bottom: 20px; animation-delay: 0.12s;
     }
-
-    .hero h1 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: clamp(2.15rem, 7.5vw, 3.7rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.08;
-      margin-bottom: 16px;
-      background: linear-gradient(180deg, #ffffff 0%, #9ca3af 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      animation-delay: 0.22s;
-    }
-
-    .hero p {
-      color: var(--text-muted);
-      font-size: 0.98rem;
-      line-height: 1.6;
-      max-width: 420px;
-      margin-bottom: 30px;
-      animation-delay: 0.32s;
-    }
-
+    .hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.15rem, 7.5vw, 3.7rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; margin-bottom: 16px; background: linear-gradient(180deg, #ffffff 0%, #9ca3af 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation-delay: 0.22s; }
+    .hero p { color: var(--text-muted); font-size: 0.98rem; line-height: 1.6; max-width: 420px; margin-bottom: 30px; animation-delay: 0.32s; }
     .btn-primary {
-      position: relative;
-      overflow: hidden;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      padding: 13.5px 30px;
-      border-radius: 14px;
-      background: linear-gradient(180deg, #ffffff 0%, #e5e7eb 100%);
-      color: #09090b;
-      font-weight: 700;
-      font-size: 0.95rem;
-      text-decoration: none;
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      cursor: pointer;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.95),
-        0 10px 28px rgba(255, 255, 255, 0.18),
-        0 0 0 1px rgba(239, 68, 68, 0.22);
-      transition: transform 0.25s var(--ease-bounce), box-shadow 0.25s ease;
-      will-change: transform;
-      animation-delay: 0.42s;
+      position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 13.5px 30px; border-radius: 14px; background: linear-gradient(180deg, #ffffff 0%, #e5e7eb 100%); color: #09090b;
+      font-weight: 700; font-size: 0.95rem; text-decoration: none; border: 1px solid rgba(255, 255, 255, 0.85); cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 10px 28px rgba(255, 255, 255, 0.18), 0 0 0 1px rgba(239, 68, 68, 0.22);
+      transition: transform 0.25s var(--ease-bounce), box-shadow 0.25s ease; animation-delay: 0.42s;
     }
+    .btn-primary:hover { transform: translate3d(0, -3px, 0); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 14px 36px rgba(255, 255, 255, 0.26), 0 0 22px rgba(239, 68, 68, 0.22); }
+    .btn-primary:active { transform: scale(0.95); }
+    .btn-primary svg { width: 17px; height: 17px; transition: transform 0.25s var(--ease-spring); }
+    .btn-primary:hover svg { transform: translate3d(4px, 0, 0); }
 
-    .btn-primary::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.75) 50%, transparent 65%);
-      transform: translate3d(-120%, 0, 0);
-      transition: transform 0.65s var(--ease-spring);
-    }
-
-    .btn-primary:hover::before {
-      transform: translate3d(120%, 0, 0);
-    }
-
-    .btn-primary:hover {
-      transform: translate3d(0, -3px, 0);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 1),
-        0 14px 36px rgba(255, 255, 255, 0.26),
-        0 0 22px rgba(239, 68, 68, 0.22);
-    }
-
-    .btn-primary:active {
-      transform: scale(0.95);
-    }
-
-    .btn-primary svg {
-      width: 17px;
-      height: 17px;
-      transition: transform 0.25s var(--ease-spring);
-    }
-
-    .btn-primary:hover svg {
-      transform: translate3d(4px, 0, 0);
-    }
-
-    /* Catalog Section */
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 0 16px 68px;
-    }
-
-    .toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
-      animation-delay: 0.48s;
-    }
-
-    .section-title {
-      font-size: 1.45rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .search-box {
-      position: relative;
-      flex: 1;
-      min-width: 170px;
-      max-width: 260px;
-    }
-
-    .search-box svg {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translate3d(0, -50%, 0);
-      width: 16px;
-      height: 16px;
-      color: var(--text-muted);
-      pointer-events: none;
-      transition: color 0.25s ease;
-    }
-
+    .container { max-width: 980px; margin: 0 auto; padding: 0 16px 68px; }
+    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; animation-delay: 0.48s; }
+    .section-title { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; }
+    .search-box { position: relative; flex: 1; min-width: 170px; max-width: 260px; }
+    .search-box svg { position: absolute; left: 12px; top: 50%; transform: translate3d(0, -50%, 0); width: 16px; height: 16px; color: var(--text-muted); pointer-events: none; }
     .search-box input {
-      width: 100%;
-      padding: 10px 14px 10px 36px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: rgba(17, 17, 22, 0.88);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      color: #fff;
-      font-family: inherit;
-      font-size: 0.88rem;
-      outline: none;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s var(--ease-spring);
+      width: 100%; padding: 10px 14px 10px 36px; border-radius: 12px; border: 1px solid var(--border);
+      background: rgba(17, 17, 22, 0.88); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      color: #fff; font-family: inherit; font-size: 0.88rem; outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
+    .search-box input::placeholder { color: #6b7280; }
+    .search-box input:focus { border-color: rgba(239, 68, 68, 0.5); box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.14); }
 
-    .search-box input::placeholder {
-      color: #6b7280;
-    }
-
-    .search-box input:focus {
-      border-color: rgba(239, 68, 68, 0.5);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 0 0 3px rgba(239, 68, 68, 0.14);
-      transform: translate3d(0, -1px, 0);
-    }
-
-    .search-box input:focus + svg {
-      color: #fff;
-    }
-
-    /* Filter Pills */
-    .filters {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 22px;
-      overflow-x: auto;
-      padding-bottom: 4px;
-      scrollbar-width: none;
-      animation-delay: 0.56s;
-    }
-
-    .filters::-webkit-scrollbar {
-      display: none;
-    }
-
+    .filters { display: flex; gap: 8px; margin-bottom: 22px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; animation-delay: 0.56s; }
+    .filters::-webkit-scrollbar { display: none; }
     .filter-btn {
-      padding: 8px 18px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 500;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: transform 0.22s var(--ease-bounce), background 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      padding: 8px 18px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface);
+      color: var(--text-muted); font-family: inherit; font-size: 0.85rem; font-weight: 500; cursor: pointer; white-space: nowrap;
+      transition: transform 0.22s var(--ease-bounce), background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
     }
+    .filter-btn:hover { color: #fff; border-color: var(--border-strong); transform: translate3d(0, -1px, 0); }
+    .filter-btn:active { transform: scale(0.92); }
+    .filter-btn.active { background: linear-gradient(180deg, #ffffff 0%, #e5e7eb 100%); color: #09090b; border-color: #ffffff; font-weight: 700; box-shadow: 0 6px 18px rgba(255, 255, 255, 0.2); }
 
-    .filter-btn:hover {
-      color: #fff;
-      border-color: var(--border-strong);
-      transform: translate3d(0, -1px, 0);
-    }
+    .product-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    @media (min-width: 768px) { .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; } }
 
-    .filter-btn:active {
-      transform: scale(0.92);
-    }
-
-    .filter-btn.active {
-      background: linear-gradient(180deg, #ffffff 0%, #e5e7eb 100%);
-      color: #09090b;
-      border-color: #ffffff;
-      font-weight: 700;
-      box-shadow: 0 6px 18px rgba(255, 255, 255, 0.2);
-    }
-
-    /* Grid */
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    @media (min-width: 768px) {
-      .product-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 18px;
-      }
-    }
-
-    /* Card (60fps GPU Accelerated) */
     .card {
-      background: rgba(17, 17, 22, 0.94);
-      border: 1px solid var(--border);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      border-radius: var(--radius);
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      will-change: transform, opacity;
-      opacity: 0;
+      background: rgba(17, 17, 22, 0.94); border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08); border-radius: var(--radius); padding: 12px;
+      display: flex; flex-direction: column; will-change: transform, opacity; opacity: 0;
       transform: translate3d(0, 22px, 0) scale(0.97);
-      transition:
-        transform 0.35s var(--ease-spring),
-        border-color 0.25s ease,
-        background 0.25s ease,
-        box-shadow 0.35s ease,
-        opacity 0.5s var(--ease-spring);
+      transition: transform 0.35s var(--ease-spring), border-color 0.25s ease, background 0.25s ease, box-shadow 0.35s ease, opacity 0.5s var(--ease-spring);
     }
-
-    .card.is-visible {
-      opacity: 1;
-      transform: translate3d(0, 0, 0) scale(1);
-    }
-
-    .card.is-visible:hover {
-      transform: translate3d(0, -6px, 0) scale(1.01);
-      border-color: rgba(239, 68, 68, 0.42);
-      background: var(--surface-hover);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.16),
-        0 18px 36px rgba(0, 0, 0, 0.5),
-        0 0 20px rgba(239, 68, 68, 0.12);
-    }
-
-    .card.is-visible:active {
-      transform: translate3d(0, -2px, 0) scale(0.985);
-    }
+    .card.is-visible { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    .card.is-visible:hover { transform: translate3d(0, -6px, 0) scale(1.01); border-color: rgba(239, 68, 68, 0.42); background: var(--surface-hover); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 18px 36px rgba(0, 0, 0, 0.5), 0 0 20px rgba(239, 68, 68, 0.12); }
+    .card.is-visible:active { transform: translate3d(0, -2px, 0) scale(0.985); }
 
     .card-frame {
-      position: relative;
-      aspect-ratio: 4 / 3;
-      border-radius: 13px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
-      background:
-        radial-gradient(circle at 50% 45%, rgba(239, 68, 68, 0.07) 0%, rgba(255, 255, 255, 0.05) 45%, transparent 72%),
-        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        #0b0b0f;
-      background-size: 100% 100%, 16px 16px, 16px 16px, 100% 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 12px;
+      position: relative; aspect-ratio: 4 / 3; border-radius: 13px; overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.09); background: #0b0b0f;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; margin-bottom: 12px;
     }
+    .card-thumb-img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s var(--ease-spring); }
+    .card:hover .card-thumb-img { transform: scale(1.06); }
 
-    .card-frame::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
-      transform: translate3d(-130%, 0, 0);
-      transition: transform 0.7s var(--ease-spring);
-      pointer-events: none;
-    }
-
-    .card:hover .card-frame::after {
-      transform: translate3d(130%, 0, 0);
-    }
-
-    .card-thumb-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.45s var(--ease-spring);
-    }
-
-    .card:hover .card-thumb-img {
-      transform: scale(1.06);
-    }
-
-    .icon-ring {
-      position: relative;
-      width: 54px;
-      height: 54px;
-      border-radius: 16px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.2),
-        0 8px 20px rgba(0, 0, 0, 0.4);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      transition: transform 0.35s var(--ease-bounce), border-color 0.25s ease, box-shadow 0.3s ease;
-    }
-
-    .icon-ring::before {
-      content: "";
-      position: absolute;
-      inset: -4px;
-      border-radius: 19px;
-      border: 1px dashed rgba(239, 68, 68, 0.32);
-      opacity: 0.75;
-      transition: transform 0.6s var(--ease-spring), border-color 0.25s ease;
-      pointer-events: none;
-    }
-
-    .card:hover .icon-ring {
-      transform: scale(1.1) translate3d(0, -2px, 0);
-      border-color: rgba(239, 68, 68, 0.7);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.28),
-        0 0 22px rgba(239, 68, 68, 0.28);
-    }
-
-    .card:hover .icon-ring::before {
-      transform: rotate(90deg);
-      border-color: rgba(239, 68, 68, 0.65);
-    }
-
-    .icon-ring svg {
-      width: 25px;
-      height: 25px;
-      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
-    }
-
-    .frame-label {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.65rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #71717a;
-      transition: color 0.25s ease;
-    }
-
-    .card:hover .frame-label {
-      color: #fca5a5;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-self: flex-start;
-      padding: 4px 9px;
-      border-radius: 7px;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.62rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.05);
-      color: #d4d4d8;
-    }
-
-    .badge.script {
-      border-color: rgba(239, 68, 68, 0.42);
-      background: var(--accent-soft);
-      color: #fca5a5;
-    }
-
-    .card-title {
-      font-size: 0.96rem;
-      font-weight: 700;
-      line-height: 1.3;
-      margin-bottom: 6px;
-      color: #fff;
-    }
-
-    .card-desc {
-      font-size: 0.78rem;
-      line-height: 1.45;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-      flex: 1;
-    }
-
+    .badge { display: inline-flex; align-self: flex-start; padding: 4px 9px; border-radius: 7px; font-family: 'Space Grotesk', sans-serif; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 8px; border: 1px solid var(--border); background: rgba(255, 255, 255, 0.05); color: #d4d4d8; }
+    .badge.script { border-color: rgba(239, 68, 68, 0.42); background: var(--accent-soft); color: #fca5a5; }
+    .card-title { font-size: 0.96rem; font-weight: 700; line-height: 1.3; margin-bottom: 6px; color: #fff; }
+    .card-desc { font-size: 0.78rem; line-height: 1.45; color: var(--text-muted); margin-bottom: 14px; flex: 1; }
     .card-btn {
-      position: relative;
-      overflow: hidden;
-      width: 100%;
-      padding: 10.5px 12px;
-      border-radius: 11.5px;
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      background: linear-gradient(180deg, #ffffff 0%, #e5e7eb 100%);
-      color: #09090b;
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 6px 16px rgba(0, 0, 0, 0.35);
+      position: relative; overflow: hidden; width: 100%; padding: 10.5px 12px; border-radius: 11.5px;
+      border: 1px solid rgba(255, 255, 255, 0.85); background: linear-gradient(180deg, #ffffff 0%, #e5e7eb 100%);
+      color: #09090b; font-family: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer;
       transition: transform 0.2s var(--ease-bounce), box-shadow 0.2s ease, border-color 0.2s ease;
     }
+    .card-btn:hover { transform: translate3d(0, -1.5px, 0); border-color: rgba(239, 68, 68, 0.55); box-shadow: 0 10px 22px rgba(239, 68, 68, 0.16); }
+    .card-btn:active { transform: scale(0.95); }
 
-    .card-btn::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.75) 50%, transparent 65%);
-      transform: translate3d(-120%, 0, 0);
-      transition: transform 0.55s var(--ease-spring);
-    }
-
-    .card-btn:hover::before {
-      transform: translate3d(120%, 0, 0);
-    }
-
-    .card-btn:hover {
-      transform: translate3d(0, -1.5px, 0);
-      border-color: rgba(239, 68, 68, 0.55);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 10px 22px rgba(239, 68, 68, 0.16);
-    }
-
-    .card-btn:active {
-      transform: scale(0.95);
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: inset 0 1px 0 rgba(239, 68, 68, 0.14);
-      background: rgba(11, 11, 14, 0.88);
-      padding: 46px 20px 38px;
-      text-align: center;
-      animation-delay: 0.65s;
-    }
-
-    .footer-brand {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.4rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .footer-sub {
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 22px;
-    }
-
-    .social-row {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 26px;
-      flex-wrap: wrap;
-    }
-
+    footer { border-top: 1px solid rgba(255, 255, 255, 0.1); background: rgba(11, 11, 14, 0.88); padding: 46px 20px 38px; text-align: center; animation-delay: 0.65s; }
+    .footer-brand { font-family: 'Space Grotesk', sans-serif; font-size: 1.4rem; font-weight: 700; margin-bottom: 6px; }
+    .footer-sub { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 22px; }
+    .social-row { display: flex; justify-content: center; gap: 12px; margin-bottom: 26px; flex-wrap: wrap; }
     .social-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10.5px 20px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: linear-gradient(180deg, rgba(22, 22, 28, 0.9), rgba(14, 14, 18, 0.9));
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 6px 18px rgba(0, 0, 0, 0.3);
-      color: #fff;
-      text-decoration: none;
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      transition: transform 0.25s var(--ease-bounce), background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+      display: inline-flex; align-items: center; gap: 8px; padding: 10.5px 20px; border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2); background: linear-gradient(180deg, rgba(22, 22, 28, 0.9), rgba(14, 14, 18, 0.9));
+      color: #fff; text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em;
+      transition: transform 0.25s var(--ease-bounce), background 0.25s ease, color 0.25s ease;
     }
-
-    .social-btn:hover {
-      background: #fff;
-      color: #09090b;
-      border-color: #fff;
-      transform: translate3d(0, -3px, 0);
-    }
-
-    .social-btn:active {
-      transform: scale(0.95);
-    }
-
-    .social-btn svg {
-      width: 15px;
-      height: 15px;
-    }
-
-    .copyright {
-      font-size: 0.75rem;
-      color: #6b7280;
-    }
-
-    .empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 40px 16px;
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
+    .social-btn:hover { background: #fff; color: #09090b; border-color: #fff; transform: translate3d(0, -3px, 0); }
+    .social-btn:active { transform: scale(0.95); }
+    .social-btn svg { width: 15px; height: 15px; }
+    .copyright { font-size: 0.75rem; color: #6b7280; }
+    .empty-state { grid-column: 1 / -1; text-align: center; padding: 40px 16px; color: var(--text-muted); font-size: 0.9rem; }
   </style>
 </head>
 <body>
 
-  <!-- ขอบตกแต่งรอบหน้าจอ 2 ชั้น + แถบแสงวิ่งด้านบน 60fps -->
   <div class="web-edge-frame" aria-hidden="true"></div>
   <div class="top-edge-scanner" aria-hidden="true"></div>
-
-  <!-- Floating Ambient Background -->
   <div class="ambient-bg" aria-hidden="true">
     <div class="glow-orb one"></div>
     <div class="glow-orb two"></div>
   </div>
-
-  <!-- เอฟเฟคหิมะตกด้านหลัง + หิมะแตกกระจายตอนกด -->
   <canvas id="snowCanvas" aria-hidden="true"></canvas>
   <canvas id="burstCanvas" aria-hidden="true"></canvas>
 
-  <!-- หน้าหลัก -->
   <div id="homeView" class="page-view">
     <header class="navbar">
-      <a href="#home" class="brand">
-        <span class="brand-dot"></span>
-        mick_2009 <span>HUB</span>
-      </a>
+      <a href="#home" class="brand"><span class="brand-dot"></span>mick_2009 <span>HUB</span></a>
       <nav class="nav-links">
         <a href="#home">หน้าแรก</a>
         <a href="#products">สินค้า</a>
@@ -1373,29 +373,16 @@
     </footer>
   </div>
 
-  <!-- หน้ารายละเอียดสินค้า -->
   <div id="detailView" class="page-view hidden detail-page">
     <button class="back-btn" id="backBtn" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M19 12H5"/>
-        <path d="m12 19-7-7 7-7"/>
-      </svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
       ย้อนกลับ
     </button>
-
     <div class="detail-image-frame" id="detailImageFrame"></div>
     <div id="detailContent"></div>
   </div>
 
   <script>
-    const icons = {
-      terminal: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6-6-6"/><path d="M12 19h8"/><circle cx="18" cy="6" r="1.5" fill="currentColor" stroke="none"/></svg>`,
-      cube: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12.01l8.73-5.05"/><path d="M12 22.08V12"/></svg>`,
-      lock: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2.5"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16.5" r="1.2" fill="currentColor" stroke="none"/></svg>`,
-      shield: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>`,
-      cpu: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="5" y="5" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v3M9 2v3M15 19v3M9 19v3M2 15h3M2 9h3M19 15h3M19 9h3"/></svg>`
-    };
-
     const products = [
       {
         id: 1,
@@ -1403,9 +390,6 @@
         category: "script",
         badge: "ROBLOX SCRIPT",
         desc: "สคริปต์รวมคำสั่งและฟังก์ชันต่าง ๆ ใช้งานง่ายและเสถียร",
-        version: "v2.4",
-        frameText: "ADMIN TOOL",
-        icon: icons.terminal,
         image: "https://i.postimg.cc/3WQGQ690/1797598475418.jpg",
         status: "ใช้งานได้ปกติ",
         map: "ทุกแมพ",
@@ -1429,9 +413,6 @@
         category: "script",
         badge: "ROBLOX SCRIPT",
         desc: "เครื่องมือสำหรับตรวจสอบชื่อโมเดลและชิ้นส่วนภายในเกมแบบรวดเร็ว",
-        version: "v1.2",
-        frameText: "INSPECTOR",
-        icon: icons.cube,
         image: "https://i.postimg.cc/J4g7SB7t/1797599201817.jpg",
         status: "ใช้งานปกติ",
         map: "ทุกแมพ",
@@ -1444,9 +425,6 @@
         category: "app",
         badge: "APPLICATION",
         desc: "แอปพลิเคชันสำหรับย่อและเข้ารหัสสคริปต์ Roblox อย่างปลอดภัย",
-        version: "v1.0.0",
-        frameText: "ENCRYPTOR",
-        icon: icons.lock,
         image: "https://i.postimg.cc/mgDX1t7M/file-0000000018308211a340c28382929444.png",
         appName: "VEXCRYPT v1.0.0",
         status: "ใช้งานได้ปกติ",
@@ -1460,9 +438,6 @@
         category: "app",
         badge: "APPLICATION",
         desc: "GhostLock เวอร์ชันแปลภาษาไทย โดย mick_2009",
-        version: "Open Source (TH)",
-        frameText: "SYSTEM APP",
-        icon: icons.shield,
         image: "https://i.postimg.cc/PxSsnBjF/file-0000000072e882079d367992df80bf9c.png",
         status: "ใช้งานปกติ",
         pricing: "ฟรี (Open Source)",
@@ -1492,46 +467,10 @@
         ],
         note: "หมายเหตุ: GhostLock เป็นโอเพนซอร์ส (Open Source) และเวอร์ชันแปลไทยนี้จัดทำโดย mick_2009",
         supportedDevices: [
-          {
-            brand: "Xiaomi / Redmi / POCO",
-            count: "26 รุ่น",
-            models: [
-              "Xiaomi Civi 5 Pro", "REDMI K90", "REDMI K90 4 Turbo", "REDMI K90 Ultra",
-              "REDMI K90 Pro Max", "REDMI K80 Pro", "REDMI K80 Ultra", "REDMI K80",
-              "REDMI Note 15 4G", "REDMI Note 13 5G", "Xiaomi 15", "Xiaomi 15 Pro",
-              "Xiaomi 17", "Xiaomi 17 Pro", "Xiaomi 17 Pro Max", "Xiaomi 17 Ultra",
-              "Xiaomi 17T", "Xiaomi 13T", "Xiaomi 14", "Xiaomi Pad 7 Ultra",
-              "POCO F7", "POCO X8 Pro", "POCO X8 Pro Max", "POCO M6 Pro 4G",
-              "POCO C85", "Redmi 15C"
-            ]
-          },
-          {
-            brand: "OnePlus / OPPO",
-            count: "14 รุ่น",
-            models: [
-              "OnePlus 13", "OnePlus 13 ACE 5 Pro", "OnePlus 15", "OnePlus 15T",
-              "OnePlus Pad 2", "OPPO Find N5", "OPPO Find X8", "OPPO Find X8 Pro",
-              "OPPO Find X8 Ultra", "OPPO Find X8s", "OPPO Find X9", "OPPO Find X9 Pro",
-              "OPPO Pad 4 Pro", "OPPO Pad 5"
-            ]
-          },
-          {
-            brand: "Samsung",
-            count: "5 รุ่น",
-            models: [
-              "Galaxy S26", "Galaxy S26+", "Galaxy S26 Ultra", "Galaxy S25 Ultra", "Galaxy Z Fold7"
-            ]
-          },
-          {
-            brand: "Other",
-            count: "15 รุ่น",
-            models: [
-              "Honor Magic V5", "Honor 400", "Red Magic 10 Pro", "Red Magic 11 Air",
-              "Red Magic 11 Pro", "Red Magic Tablet 3 Pro", "MEIZU 21 Note", "Infinix Note 50s 5G",
-              "Infinix GT 30", "Google Pixel 7", "Google Pixel 9a", "Zenfone 11 Ultra",
-              "TECNO POVA 7 4G", "Lenovo Legion Y700 Wuji", "Sony Xperia 1 IV"
-            ]
-          }
+          { brand: "Xiaomi / Redmi / POCO", count: "26 รุ่น", models: ["Xiaomi Civi 5 Pro","REDMI K90","REDMI K90 4 Turbo","REDMI K90 Ultra","REDMI K90 Pro Max","REDMI K80 Pro","REDMI K80 Ultra","REDMI K80","REDMI Note 15 4G","REDMI Note 13 5G","Xiaomi 15","Xiaomi 15 Pro","Xiaomi 17","Xiaomi 17 Pro","Xiaomi 17 Pro Max","Xiaomi 17 Ultra","Xiaomi 17T","Xiaomi 13T","Xiaomi 14","Xiaomi Pad 7 Ultra","POCO F7","POCO X8 Pro","POCO X8 Pro Max","POCO M6 Pro 4G","POCO C85","Redmi 15C"] },
+          { brand: "OnePlus / OPPO", count: "14 รุ่น", models: ["OnePlus 13","OnePlus 13 ACE 5 Pro","OnePlus 15","OnePlus 15T","OnePlus Pad 2","OPPO Find N5","OPPO Find X8","OPPO Find X8 Pro","OPPO Find X8 Ultra","OPPO Find X8s","OPPO Find X9","OPPO Find X9 Pro","OPPO Pad 4 Pro","OPPO Pad 5"] },
+          { brand: "Samsung", count: "5 รุ่น", models: ["Galaxy S26","Galaxy S26+","Galaxy S26 Ultra","Galaxy S25 Ultra","Galaxy Z Fold7"] },
+          { brand: "Other", count: "15 รุ่น", models: ["Honor Magic V5","Honor 400","Red Magic 10 Pro","Red Magic 11 Air","Red Magic 11 Pro","Red Magic Tablet 3 Pro","MEIZU 21 Note","Infinix Note 50s 5G","Infinix GT 30","Google Pixel 7","Google Pixel 9a","Zenfone 11 Ultra","TECNO POVA 7 4G","Lenovo Legion Y700 Wuji","Sony Xperia 1 IV"] }
         ],
         deviceDisclaimer: "รายชื่อรุ่นตามข้อมูลที่ระบุไว้ ความเข้ากันได้จริงขึ้นอยู่กับ Kernel Version และ Profile ของอุปกรณ์"
       },
@@ -1542,9 +481,6 @@
         category: "app",
         badge: "APPLICATION",
         desc: "แอปจัดการสิทธิ์ Root ระดับ Kernel (Kernel-based Root Solution)",
-        version: "Latest (Open Source)",
-        frameText: "KERNEL ROOT",
-        icon: icons.cpu,
         image: "https://i.postimg.cc/fWvFp4KK/1797601921648.jpg",
         status: "ใช้งานปกติ",
         pricing: "ฟรีตลอดชีพ",
@@ -1576,6 +512,28 @@
         ],
         downloadUrl: "https://www.mediafire.com/file/0t0qy4xlemskwxt/KernelSU.apk/file",
         note: "หมายเหตุ: ความเข้ากันได้ขึ้นอยู่กับเวอร์ชัน Kernel, การตั้งค่าของอุปกรณ์ และเงื่อนไขของ Bootloader ข้อมูลนี้เป็นรายละเอียดทั่วไป ไม่ใช่การรับรองว่าอุปกรณ์ทุกรุ่นจะรองรับ"
+      },
+      {
+        id: 6,
+        title: "RoChess Analyzer & Autoplay",
+        category: "script",
+        badge: "ROBLOX SCRIPT",
+        desc: "สคริปต์ช่วยวิเคราะห์หมากรุกสำหรับแมพ RoChess พร้อมเดินหมากอัตโนมัติ ลูกศรชี้ตาเดิน จัดการ Config และรันอัตโนมัติหลังย้ายเซิร์ฟเวอร์",
+        image: "https://i.postimg.cc/4NCJhtYY/file-00000000b58c8211b45d9a725a01ec19.png",
+        status: "ใช้งานปกติ",
+        map: "RoChess",
+        keySystem: "ไม่มี",
+        descriptionFull: "สคริปต์ช่วยวิเคราะห์หมากรุกสำหรับแมพ RoChess ภายใน Roblox มาพร้อมระบบวิเคราะห์ตำแหน่งหมาก ระบบเดินหมากอัตโนมัติ และระบบแสดงแนวทางการเดินหมากผ่านลูกศรบนกระดาน สามารถปรับแต่งการทำงานได้ตามความต้องการผ่านหน้าต่างเมนูที่ออกแบบมาให้ใช้งานง่าย",
+        scriptSections: [
+          { title: "ระบบวิเคราะห์และเดินหมากอัตโนมัติ", items: ["เดินหมากอัตโนมัติ", "ปุ่ม J สำหรับเปิดหรือปิดระบบ", "เลือกเอนจินวิเคราะห์ Vortex Bot หรือ Chess API", "ปรับระยะเวลารอก่อนเดินหมาก", "ปรับระดับความลึกในการวิเคราะห์", "เลือกตาที่ดีที่สุดอันดับ 1 หรืออันดับ 2"] },
+          { title: "ระบบแสดงผลการวิเคราะห์", items: ["แสดงตาที่ดีที่สุดด้วยลูกศรสีเขียว", "แสดงตาที่ดีที่สุดอันดับ 2 ด้วยลูกศรสีน้ำเงิน", "สามารถเปิดหรือปิดการแสดงลูกศรแต่ละประเภทได้"] },
+          { title: "ระบบจัดการ Config", items: ["สร้างชุดการตั้งค่าใหม่", "เลือกและโหลดชุดการตั้งค่าที่บันทึกไว้", "บันทึกทับชุดการตั้งค่าปัจจุบัน", "ลบชุดการตั้งค่าที่ไม่ต้องการ", "โหลดชุดการตั้งค่าล่าสุดโดยอัตโนมัติ"] },
+          { title: "ระบบรันอัตโนมัติหลังย้ายเซิร์ฟเวอร์", items: ["รองรับการโหลดสคริปต์จากไฟล์ Lua", "รองรับการโหลดผ่านลิงก์ Raw GitHub", "กำหนดตำแหน่งไฟล์หรือลิงก์สคริปต์ได้", "อัปเดตคิวการรันอัตโนมัติ", "ช่วยให้กลับมาใช้งานสคริปต์ได้หลังย้ายเซิร์ฟเวอร์"] },
+          { title: "ปุ่มควบคุม", items: ["ปุ่ม K: เปิดหรือซ่อนหน้าต่างเมนู", "ปุ่ม J: เปิดหรือปิดระบบเดินหมากอัตโนมัติ"] },
+          { title: "จุดเด่นของสคริปต์", items: ["รวมระบบวิเคราะห์และเดินหมากไว้ในสคริปต์เดียว", "รองรับเอนจินวิเคราะห์ 2 รูปแบบ", "ปรับแต่งค่าการวิเคราะห์ได้", "แสดงแนวทางการเดินหมากบนกระดาน", "รองรับการบันทึกและจัดการ Config", "มีระบบช่วยรันสคริปต์ต่อหลังย้ายเซิร์ฟเวอร์"] }
+        ],
+        note: "หมายเหตุ: การทำงานบางฟังก์ชันขึ้นอยู่กับ Executor การเชื่อมต่ออินเทอร์เน็ต และระบบภายในแมพ RoChess",
+        scriptCode: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/pointocl881-bot/mick-script-rochess-script/main/loader.lua"))()'
       }
     ];
 
@@ -1595,93 +553,42 @@
       const query = searchInput.value.trim().toLowerCase();
       const filtered = products.filter((item) => {
         const matchCat = activeFilter === "all" || item.category === activeFilter;
-        const matchSearch =
-          item.title.toLowerCase().includes(query) ||
-          item.desc.toLowerCase().includes(query) ||
-          item.badge.toLowerCase().includes(query);
+        const matchSearch = item.title.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query) || item.badge.toLowerCase().includes(query);
         return matchCat && matchSearch;
       });
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div class="empty-state">ไม่พบสินค้าที่ค้นหา</div>`;
-        return;
-      }
-
-      grid.innerHTML = filtered
-        .map(
-          (item) => `
+      if (filtered.length === 0) { grid.innerHTML = `<div class="empty-state">ไม่พบสินค้าที่ค้นหา</div>`; return; }
+      grid.innerHTML = filtered.map((item) => `
         <article class="card">
-          <div class="card-frame">
-            ${item.image
-              ? `<img src="${item.image}" alt="${item.title}" class="card-thumb-img" loading="lazy" />`
-              : `<div class="icon-ring">${item.icon}</div><div class="frame-label">${item.frameText}</div>`
-            }
-          </div>
+          <div class="card-frame"><img src="${item.image}" alt="${item.title}" class="card-thumb-img" loading="lazy" /></div>
           <span class="badge ${item.category === "script" ? "script" : ""}">${item.badge}</span>
           <h3 class="card-title">${item.title}</h3>
           <p class="card-desc">${item.desc}</p>
           <button class="card-btn" onclick="openDetailPage(${item.id})">ดูรายละเอียดเพิ่มเติม</button>
-        </article>
-      `
-        )
-        .join("");
-
-      const cards = grid.querySelectorAll(".card");
-      cards.forEach((card, i) => {
-        setTimeout(() => {
-          requestAnimationFrame(() => card.classList.add("is-visible"));
-        }, 580 + i * 75);
-      });
+        </article>`).join("");
+      grid.querySelectorAll(".card").forEach((card, i) => { setTimeout(() => requestAnimationFrame(() => card.classList.add("is-visible")), 580 + i * 75); });
     }
 
     function openDetailPage(id) {
       const item = products.find((p) => p.id === id);
       if (!item) return;
-
       lastScrollY = window.scrollY;
-
-      if (item.image) {
-        detailImageFrame.innerHTML = `<img src="${item.image}" alt="${item.title}" />`;
-      } else {
-        detailImageFrame.innerHTML = `<div class="icon-ring">${item.icon}</div>`;
-      }
+      detailImageFrame.innerHTML = `<img src="${item.image}" alt="${item.title}" />`;
 
       if (item.scriptCode) {
-        const hasFeatures = Array.isArray(item.features) && item.features.length > 0;
-        const featuresHtml = hasFeatures
-          ? `
-            <div class="detail-section-title">ฟังก์ชันคร่าวๆ</div>
-            <ul class="feature-list">
-              ${item.features.map((f) => `<li class="feature-item"><span class="feature-bullet"></span><span>${f}</span></li>`).join("")}
-            </ul>
-          `
-          : "";
-
+        const descHtml = item.descriptionFull ? `<div class="rich-section"><div class="rich-section-title">รายละเอียดฟังก์ชัน</div><div class="rich-text">${item.descriptionFull}</div></div>` : "";
+        const sectionsHtml = Array.isArray(item.scriptSections) && item.scriptSections.length > 0 ? item.scriptSections.map((sec) => `<div class="rich-section"><div class="rich-section-title">${sec.title}</div><ul class="rich-list">${sec.items.map((x) => `<li><span class="dot"></span><span>${x}</span></li>`).join("")}</ul></div>`).join("") : "";
+        const featuresHtml = !sectionsHtml && Array.isArray(item.features) && item.features.length > 0 ? `<div class="detail-section-title">ฟังก์ชันคร่าวๆ</div><ul class="feature-list">${item.features.map((f) => `<li class="feature-item"><span class="feature-bullet"></span><span>${f}</span></li>`).join("")}</ul>` : "";
+        const noteHtml = item.note ? `<div class="note-box">${item.note}</div>` : "";
         detailContent.innerHTML = `
           <div class="detail-card">
-            <div class="detail-header">
-              <h2 class="detail-title">${item.title}</h2>
-              <span class="badge script">${item.badge}</span>
-            </div>
-
+            <div class="detail-header"><h2 class="detail-title">${item.title}</h2><span class="badge script">${item.badge}</span></div>
             <div class="detail-meta-grid">
-              <div class="meta-box">
-                <div class="meta-label">สถานะ</div>
-                <div class="meta-value"><span class="status-dot"></span>${item.status || "ใช้งานปกติ"}</div>
-              </div>
-              <div class="meta-box">
-                <div class="meta-label">แมพ</div>
-                <div class="meta-value">${item.map || "ทุกแมพ"}</div>
-              </div>
-              <div class="meta-box">
-                <div class="meta-label">ระบบคีย์</div>
-                <div class="meta-value">${item.keySystem || "ไม่มี"}</div>
-              </div>
+              <div class="meta-box"><div class="meta-label">สถานะ</div><div class="meta-value"><span class="status-dot"></span>${item.status || "ใช้งานปกติ"}</div></div>
+              <div class="meta-box"><div class="meta-label">แมพ</div><div class="meta-value">${item.map || "ทุกแมพ"}</div></div>
+              <div class="meta-box"><div class="meta-label">ระบบคีย์</div><div class="meta-value">${item.keySystem || "ไม่มี"}</div></div>
             </div>
-
-            ${featuresHtml}
-
-            <div class="detail-section-title">สคริปต์ (Script)</div>
+            ${descHtml}${sectionsHtml}${featuresHtml}${noteHtml}
+            <div class="detail-section-title" style="margin-top: 18px;">สคริปต์ (Script)</div>
             <div class="script-box">
               <div class="script-code-area selectable-code" id="scriptCodeText">${item.scriptCode}</div>
               <button class="copy-script-btn" id="copyScriptBtn" type="button" onclick="copyScript()">
@@ -1689,126 +596,29 @@
                 คัดลอกสคริปต์
               </button>
             </div>
-          </div>
-        `;
-      } else if (item.downloadUrl || item.infoItems) {
-        const infoHtml = Array.isArray(item.infoItems) && item.infoItems.length
-          ? `<div class="rich-section">
-              <div class="rich-section-title">📌 ข้อมูล ${item.title}</div>
-              <ul class="rich-list">
-                ${item.infoItems.map(x => `<li><span class="dot"></span><span>${x}</span></li>`).join("")}
-              </ul>
-            </div>`
-          : "";
-
-        const descHtml = item.descriptionFull
-          ? `<div class="rich-section">
-              <div class="rich-section-title">คำอธิบาย</div>
-              <div class="rich-text">${item.descriptionFull}</div>
-            </div>`
-          : "";
-
-        const featHtml = Array.isArray(item.features) && item.features.length
-          ? `<div class="rich-section">
-              <div class="rich-section-title">ฟีเจอร์หลัก</div>
-              <ul class="rich-list">
-                ${item.features.map(x => `<li><span class="dot"></span><span>${x}</span></li>`).join("")}
-              </ul>
-            </div>`
-          : "";
-
-        const reqHtml = Array.isArray(item.requirements) && item.requirements.length
-          ? `<div class="rich-section">
-              <div class="rich-section-title">เงื่อนไขที่รองรับ</div>
-              <ul class="rich-list">
-                ${item.requirements.map(x => `<li><span class="dot"></span><span>${x}</span></li>`).join("")}
-              </ul>
-            </div>`
-          : "";
-
-        const warnHtml = Array.isArray(item.warnings) && item.warnings.length
-          ? `<div class="rich-section warning">
-              <div class="rich-section-title">ข้อควรระวัง</div>
-              <ul class="rich-list">
-                ${item.warnings.map(x => `<li><span class="dot"></span><span>${x}</span></li>`).join("")}
-              </ul>
-            </div>`
-          : "";
-
-        const noteHtml = item.note ? `<div class="note-box">${item.note}</div>` : "";
-
-        const devicesHtml = Array.isArray(item.supportedDevices) && item.supportedDevices.length
-          ? `<div class="rich-section">
-              <div class="rich-section-title">รุ่นที่รองรับ (ตามที่ระบุในแอป)</div>
-              ${item.supportedDevices.map(g => `
-                <div class="device-group">
-                  <div class="device-group-header">
-                    <span>${g.brand}</span>
-                    <span class="device-count">${g.count}</span>
-                  </div>
-                  <div class="device-grid">
-                    ${g.models.map((m, idx) => `<div class="device-item"><span class="num">${idx + 1}.</span>${m}</div>`).join("")}
-                  </div>
-                </div>
-              `).join("")}
-              ${item.deviceDisclaimer ? `<div class="note-box">${item.deviceDisclaimer}</div>` : ""}
-            </div>`
-          : "";
-
-        detailContent.innerHTML = `
-          <div class="detail-card">
-            <div class="detail-header">
-              <h2 class="detail-title">${item.appName || item.title}</h2>
-              <span class="badge">${item.badge}</span>
-            </div>
-
-            <div class="detail-meta-grid">
-              <div class="meta-box">
-                <div class="meta-label">สถานะ</div>
-                <div class="meta-value"><span class="status-dot"></span>${item.status || "ใช้งานได้ปกติ"}</div>
-              </div>
-              <div class="meta-box">
-                <div class="meta-label">การเงิน</div>
-                <div class="meta-value">${item.pricing || "ใช้ฟรีตลอดชีพ"}</div>
-              </div>
-              <div class="meta-box">
-                <div class="meta-label">ชื่อแอป</div>
-                <div class="meta-value">${item.appName || item.title}</div>
-              </div>
-            </div>
-
-            ${infoHtml}
-            ${descHtml}
-            ${featHtml}
-            ${reqHtml}
-            ${warnHtml}
-            ${noteHtml}
-            ${devicesHtml}
-
-            ${item.downloadUrl ? `
-            <div class="download-box" style="margin-top: 20px;">
-              <a class="download-app-btn" id="downloadAppBtn" href="${item.downloadUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;" onclick="startDirectAppDownload('${item.downloadUrl}')">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-                ดาวน์โหลดแอป
-              </a>
-              <div class="download-note" id="downloadStatusNote">แตะปุ่มเพื่อเปิดหน้าดาวน์โหลด หรือ <a href="${item.downloadUrl}" target="_blank" rel="noopener noreferrer" style="color:#4ade80;text-decoration:underline;">เปิดลิงก์ตรง</a></div>
-            </div>` : ""}
-          </div>
-        `;
+          </div>`;
       } else {
+        const infoHtml = Array.isArray(item.infoItems) && item.infoItems.length ? `<div class="rich-section"><div class="rich-section-title">📌 ข้อมูล ${item.title}</div><ul class="rich-list">${item.infoItems.map(x => `<li><span class="dot"></span><span>${x}</span></li>`).join("")}</ul></div>` : "";
+        const descHtml = item.descriptionFull ? `<div class="rich-section"><div class="rich-section-title">คำอธิบาย</div><div class="rich-text">${item.descriptionFull}</div></div>` : "";
+        const featHtml = Array.isArray(item.features) && item.features.length ? `<div class="rich-section"><div class="rich-section-title">ฟีเจอร์หลัก</div><ul class="rich-list">${item.features.map(x => `<li><span class="dot"></span><span>${x}</span></li>`).join("")}</ul></div>` : "";
+        const reqHtml = Array.isArray(item.requirements) && item.requirements.length ? `<div class="rich-section"><div class="rich-section-title">เงื่อนไขที่รองรับ</div><ul class="rich-list">${item.requirements.map(x => `<li><span class="dot"></span><span>${x}</span></li>`).join("")}</ul></div>` : "";
+        const warnHtml = Array.isArray(item.warnings) && item.warnings.length ? `<div class="rich-section warning"><div class="rich-section-title">ข้อควรระวัง</div><ul class="rich-list">${item.warnings.map(x => `<li><span class="dot"></span><span>${x}</span></li>`).join("")}</ul></div>` : "";
+        const noteHtml = item.note ? `<div class="note-box">${item.note}</div>` : "";
+        const devicesHtml = Array.isArray(item.supportedDevices) && item.supportedDevices.length ? `<div class="rich-section"><div class="rich-section-title">รุ่นที่รองรับ (ตามที่ระบุในแอป)</div>${item.supportedDevices.map(g => `<div class="device-group"><div class="device-group-header"><span>${g.brand}</span><span class="device-count">${g.count}</span></div><div class="device-grid">${g.models.map((m, idx) => `<div class="device-item"><span class="num">${idx + 1}.</span>${m}</div>`).join("")}</div></div>`).join("")}${item.deviceDisclaimer ? `<div class="note-box">${item.deviceDisclaimer}</div>` : ""}</div>` : "";
         detailContent.innerHTML = `
           <div class="detail-card">
-            <div class="detail-header">
-              <h2 class="detail-title">${item.title}</h2>
-              <span class="badge ${item.category === "script" ? "script" : ""}">${item.badge}</span>
+            <div class="detail-header"><h2 class="detail-title">${item.appName || item.title}</h2><span class="badge">${item.badge}</span></div>
+            <div class="detail-meta-grid">
+              <div class="meta-box"><div class="meta-label">สถานะ</div><div class="meta-value"><span class="status-dot"></span>${item.status || "ใช้งานได้ปกติ"}</div></div>
+              <div class="meta-box"><div class="meta-label">การเงิน</div><div class="meta-value">${item.pricing || "ใช้ฟรีตลอดชีพ"}</div></div>
+              <div class="meta-box"><div class="meta-label">ชื่อแอป</div><div class="meta-value">${item.appName || item.title}</div></div>
             </div>
-            <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.6;">${item.desc}</p>
-          </div>
-        `;
+            ${infoHtml}${descHtml}${featHtml}${reqHtml}${warnHtml}${noteHtml}${devicesHtml}
+            ${item.downloadUrl ? `<div class="download-box" style="margin-top: 20px;"><a class="download-app-btn" href="${item.downloadUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>ดาวน์โหลดแอป</a><div class="download-note">แตะปุ่มเพื่อเปิดหน้าดาวน์โหลด หรือ <a href="${item.downloadUrl}" target="_blank" rel="noopener noreferrer" style="color:#4ade80;text-decoration:underline;">เปิดลิงก์ตรง</a></div></div>` : ""}
+          </div>`;
       }
 
       homeView.classList.add("hidden");
-      homeView.classList.remove("entering");
       detailView.classList.remove("hidden");
       detailView.classList.add("entering");
       window.scrollTo({ top: 0, behavior: "instant" });
@@ -1819,83 +629,33 @@
       const btn = document.getElementById("copyScriptBtn");
       if (!codeEl || !btn) return;
       const text = codeEl.innerText.trim();
-
       const markCopied = () => {
         btn.classList.add("copied");
-        btn.innerHTML = `
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-          คัดลอกแล้ว!
-        `;
+        btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>คัดลอกแล้ว!`;
         setTimeout(() => {
           btn.classList.remove("copied");
-          btn.innerHTML = `
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-            คัดลอกสคริปต์
-          `;
+          btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>คัดลอกสคริปต์`;
         }, 2000);
       };
-
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(text).then(markCopied).catch(() => fallbackCopy(text, markCopied));
-      } else {
-        fallbackCopy(text, markCopied);
-      }
+      } else { fallbackCopy(text, markCopied); }
     }
 
     function fallbackCopy(text, cb) {
       const ta = document.createElement("textarea");
-      ta.value = text;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.focus();
-      ta.select();
-      try {
-        document.execCommand("copy");
-        cb();
-      } catch (e) {
-        alert("กดคัดลอกไม่สำเร็จ กรุณากดค้างที่กล่องโค้ดเพื่อคัดลอก");
-      }
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      try { document.execCommand("copy"); cb(); } catch (e) { alert("กดคัดลอกไม่สำเร็จ กรุณากดค้างที่กล่องโค้ดเพื่อคัดลอก"); }
       document.body.removeChild(ta);
     }
 
-    function copyDownloadLink(url) {
-      const btn = document.getElementById("copyLinkBtn");
-      const done = () => {
-        if (!btn) return;
-        const old = btn.innerHTML;
-        btn.innerHTML = "คัดลอกลิงก์แล้ว!";
-        setTimeout(() => { btn.innerHTML = old; }, 2000);
-      };
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(url).then(done).catch(() => fallbackCopy(url, done));
-      } else {
-        fallbackCopy(url, done);
-      }
-    }
-
-    function startDirectAppDownload(url) {
-      const note = document.getElementById("downloadStatusNote");
-      const btn = document.getElementById("downloadAppBtn");
-      if (btn) {
-        btn.style.opacity = "0.9";
-      }
-      if (note) {
-        note.innerHTML = `กำลังเปิดหน้าดาวน์โหลด... หากยังไม่เปิดให้กด <a href="${url}" target="_blank" rel="noopener noreferrer" style="color:#4ade80;text-decoration:underline;">เปิดลิงก์ตรง</a>`;
-      }
-    }
-
-    function goBackHome() {
+    backBtn.addEventListener("click", () => {
       detailView.classList.add("hidden");
-      detailView.classList.remove("entering");
       homeView.classList.remove("hidden");
       homeView.classList.add("entering");
-      requestAnimationFrame(() => {
-        window.scrollTo({ top: lastScrollY, behavior: "instant" });
-      });
-    }
-
-    backBtn.addEventListener("click", goBackHome);
+      requestAnimationFrame(() => window.scrollTo({ top: lastScrollY, behavior: "instant" }));
+    });
 
     filterBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1908,175 +668,67 @@
 
     searchInput.addEventListener("input", renderProducts);
 
-    document.addEventListener("contextmenu", (e) => {
-      if (e.target.tagName !== "INPUT" && e.target.tagName !== "TEXTAREA" && !e.target.classList.contains("selectable-code")) {
-        e.preventDefault();
-      }
-    });
-
-    document.addEventListener("selectstart", (e) => {
-      if (e.target.tagName !== "INPUT" && e.target.tagName !== "TEXTAREA" && !e.target.classList.contains("selectable-code")) {
-        e.preventDefault();
-      }
-    });
-
-    document.addEventListener("copy", (e) => {
-      if (e.target.tagName !== "INPUT" && e.target.tagName !== "TEXTAREA" && !e.target.classList.contains("selectable-code")) {
-        e.preventDefault();
-      }
-    });
-
-    // 1) เอฟเฟคหิมะตกด้านหลัง (Canvas 60fps ลื่นๆ บนมือถือ)
     (function initSnow() {
       const canvas = document.getElementById("snowCanvas");
       const ctx = canvas.getContext("2d");
       let width, height, flakes;
-
-      function resize() {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-      }
-
-      function createFlakes() {
+      const resize = () => { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; };
+      const createFlakes = () => {
         const count = width < 768 ? 55 : 95;
-        flakes = Array.from({ length: count }, () => ({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          r: Math.random() * 2.3 + 0.7,
-          speedY: Math.random() * 1.1 + 0.45,
-          speedX: Math.random() * 0.6 - 0.3,
-          opacity: Math.random() * 0.55 + 0.25,
-          sway: Math.random() * Math.PI * 2,
-          swaySpeed: Math.random() * 0.02 + 0.008
-        }));
-      }
-
-      function draw() {
+        flakes = Array.from({ length: count }, () => ({ x: Math.random() * width, y: Math.random() * height, r: Math.random() * 2.3 + 0.7, speedY: Math.random() * 1.1 + 0.45, speedX: Math.random() * 0.6 - 0.3, opacity: Math.random() * 0.55 + 0.25, sway: Math.random() * Math.PI * 2, swaySpeed: Math.random() * 0.02 + 0.008 }));
+      };
+      const draw = () => {
         ctx.clearRect(0, 0, width, height);
-        for (let i = 0; i < flakes.length; i++) {
-          const f = flakes[i];
-          f.sway += f.swaySpeed;
-          f.x += f.speedX + Math.sin(f.sway) * 0.35;
-          f.y += f.speedY;
-
-          if (f.y > height + 5) {
-            f.y = -5;
-            f.x = Math.random() * width;
-          }
-          if (f.x > width + 5) f.x = -5;
-          if (f.x < -5) f.x = width + 5;
-
-          ctx.beginPath();
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
-          ctx.fill();
+        for (const f of flakes) {
+          f.sway += f.swaySpeed; f.x += f.speedX + Math.sin(f.sway) * 0.35; f.y += f.speedY;
+          if (f.y > height + 5) { f.y = -5; f.x = Math.random() * width; }
+          if (f.x > width + 5) f.x = -5; if (f.x < -5) f.x = width + 5;
+          ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`; ctx.fill();
         }
         requestAnimationFrame(draw);
-      }
-
-      resize();
-      createFlakes();
-      draw();
-
-      window.addEventListener("resize", () => {
-        resize();
-        createFlakes();
-      });
+      };
+      resize(); createFlakes(); draw();
+      window.addEventListener("resize", () => { resize(); createFlakes(); });
     })();
 
-    // 2) เอฟเฟคกด/แตะหน้าจอแล้วมีหิมะแตกกระจาย (Click/Tap Snow Burst)
     (function initSnowBurst() {
       const canvas = document.getElementById("burstCanvas");
       const ctx = canvas.getContext("2d");
       let width, height;
       const particles = [];
-
-      function resize() {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
-      }
-
-      function drawSnowflake(x, y, size, rotation, alpha) {
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.rotate(rotation);
-        ctx.globalAlpha = Math.max(0, alpha);
-        ctx.strokeStyle = "#ffffff";
-        ctx.lineWidth = Math.max(1, size * 0.18);
-        ctx.lineCap = "round";
-
+      const resize = () => { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; };
+      const drawSnowflake = (x, y, size, rotation, alpha) => {
+        ctx.save(); ctx.translate(x, y); ctx.rotate(rotation); ctx.globalAlpha = Math.max(0, alpha);
+        ctx.strokeStyle = "#ffffff"; ctx.lineWidth = Math.max(1, size * 0.18); ctx.lineCap = "round";
         for (let i = 0; i < 6; i++) {
           ctx.rotate(Math.PI / 3);
-          ctx.beginPath();
-          ctx.moveTo(0, 0);
-          ctx.lineTo(0, -size);
-          ctx.stroke();
-
-          ctx.beginPath();
-          ctx.moveTo(0, -size * 0.55);
-          ctx.lineTo(-size * 0.28, -size * 0.78);
-          ctx.moveTo(0, -size * 0.55);
-          ctx.lineTo(size * 0.28, -size * 0.78);
-          ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -size); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(0, -size * 0.55); ctx.lineTo(-size * 0.28, -size * 0.78);
+          ctx.moveTo(0, -size * 0.55); ctx.lineTo(size * 0.28, -size * 0.78); ctx.stroke();
         }
         ctx.restore();
-      }
-
-      function spawnBurst(x, y) {
-        const count = 14;
-        for (let i = 0; i < count; i++) {
-          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+      };
+      const spawnBurst = (x, y) => {
+        for (let i = 0; i < 14; i++) {
+          const angle = (Math.PI * 2 * i) / 14 + (Math.random() - 0.5) * 0.45;
           const speed = Math.random() * 3.4 + 1.4;
-          particles.push({
-            x,
-            y,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed - 0.8,
-            gravity: 0.09,
-            size: Math.random() * 4.5 + 3.2,
-            isCrystal: Math.random() > 0.35,
-            rotation: Math.random() * Math.PI * 2,
-            rotSpeed: (Math.random() - 0.5) * 0.12,
-            life: 1,
-            decay: Math.random() * 0.02 + 0.018
-          });
+          particles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 0.8, gravity: 0.09, size: Math.random() * 4.5 + 3.2, isCrystal: Math.random() > 0.35, rotation: Math.random() * Math.PI * 2, rotSpeed: (Math.random() - 0.5) * 0.12, life: 1, decay: Math.random() * 0.02 + 0.018 });
         }
-      }
-
-      function animate() {
+      };
+      const animate = () => {
         ctx.clearRect(0, 0, width, height);
         for (let i = particles.length - 1; i >= 0; i--) {
           const p = particles[i];
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += p.gravity;
-          p.vx *= 0.98;
-          p.rotation += p.rotSpeed;
-          p.life -= p.decay;
-
-          if (p.life <= 0) {
-            particles.splice(i, 1);
-            continue;
-          }
-
-          if (p.isCrystal) {
-            drawSnowflake(p.x, p.y, p.size, p.rotation, p.life);
-          } else {
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.size * 0.42, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(255, 255, 255, ${p.life})`;
-            ctx.fill();
-          }
+          p.x += p.vx; p.y += p.vy; p.vy += p.gravity; p.vx *= 0.98; p.rotation += p.rotSpeed; p.life -= p.decay;
+          if (p.life <= 0) { particles.splice(i, 1); continue; }
+          if (p.isCrystal) drawSnowflake(p.x, p.y, p.size, p.rotation, p.life);
+          else { ctx.beginPath(); ctx.arc(p.x, p.y, p.size * 0.42, 0, Math.PI * 2); ctx.fillStyle = `rgba(255, 255, 255, ${p.life})`; ctx.fill(); }
         }
         requestAnimationFrame(animate);
-      }
-
-      window.addEventListener("pointerdown", (e) => {
-        spawnBurst(e.clientX, e.clientY);
-      }, { passive: true });
-
-      resize();
-      animate();
+      };
+      window.addEventListener("pointerdown", (e) => spawnBurst(e.clientX, e.clientY), { passive: true });
+      resize(); animate();
       window.addEventListener("resize", resize);
     })();
 
