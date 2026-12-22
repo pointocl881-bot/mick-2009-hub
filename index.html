@@ -306,59 +306,43 @@
     .copyright { font-size: 0.75rem; color: #6b7280; }
     .empty-state { grid-column: 1 / -1; text-align: center; padding: 40px 16px; color: var(--text-muted); font-size: 0.9rem; }
   
+    /* support-start */
     .support-row { display: flex; justify-content: center; margin-top: -14px; margin-bottom: 24px; }
     .social-btn.support-btn { cursor: pointer; font-family: 'IBM Plex Sans Thai', 'Space Grotesk', sans-serif; font-size: 0.88rem; letter-spacing: 0.02em; padding: 10.5px 26px; border-color: rgba(239, 68, 68, 0.45); background: linear-gradient(180deg, rgba(239, 68, 68, 0.16), rgba(14, 14, 18, 0.92)); }
     .social-btn.support-btn:hover { background: #fff; color: #09090b; border-color: #fff; }
-
-    .support-modal-overlay {
-      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100;
-    }
+    .support-modal-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
     .support-modal-overlay.active { display: flex; }
-    .support-modal-box {
-      position: relative; width: 100%; max-width: 390px; background: #111116;
-      border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 20px; padding: 24px 20px;
-      text-align: center; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-      animation: pageEnter 0.28s var(--ease-spring) forwards;
-    }
-    .support-modal-close {
-      position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.06);
-      color: #fff; font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center;
-      transition: background 0.2s ease, border-color 0.2s ease;
-    }
+    .support-modal-box { position: relative; width: 100%; max-width: 390px; background: #111116; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 20px; padding: 24px 20px; text-align: center; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.12); animation: pageEnter 0.28s var(--ease-spring) forwards; }
+    .support-modal-close { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.06); color: #fff; font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
     .support-modal-close:hover { background: rgba(239, 68, 68, 0.75); border-color: rgba(239, 68, 68, 0.9); }
     .support-modal-title { font-size: 1.25rem; font-weight: 700; color: #fff; margin-bottom: 4px; }
     .support-modal-sub { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 16px; }
-    .support-qr-wrap { background: #ffffff; border-radius: 14px; padding: 10px; display: inline-block; margin-bottom: 16px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4); }
-    .support-qr-wrap img { display: block; width: 220px; max-width: 100%; height: auto; border-radius: 8px; }
-    .support-phone-box {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      background: #09090d; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 12px;
-      padding: 10px 12px; margin-bottom: 14px;
-    }
-    .support-phone-num { font-family: 'Space Grotesk', sans-serif; font-size: 1.05rem; font-weight: 700; letter-spacing: 0.06em; color: #fff; }
-    .support-copy-btn {
-      padding: 8px 14px; border-radius: 9px; border: 1px solid rgba(255, 255, 255, 0.85);
-      background: linear-gradient(180deg, #ffffff 0%, #e5e7eb 100%); color: #09090b;
-      font-family: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer;
-      transition: transform 0.18s var(--ease-bounce), background 0.2s ease;
-    }
-    .support-copy-btn:active { transform: scale(0.95); }
+    .gift-phone-card { background: linear-gradient(160deg, rgba(239, 68, 68, 0.18), rgba(17, 17, 22, 0.96)); border: 1px solid rgba(239, 68, 68, 0.42); border-radius: 16px; padding: 18px 14px; margin-bottom: 14px; }
+    .gift-badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); margin-bottom: 10px; }
+    .support-phone-box { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #09090d; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 12px; padding: 11px 12px; margin-top: 8px; }
+    .support-phone-num { font-family: 'Space Grotesk', sans-serif; font-size: 1.15rem; font-weight: 700; letter-spacing: 0.08em; color: #fff; }
+    .support-copy-btn { padding: 9px 15px; border-radius: 9px; border: 1px solid rgba(255, 255, 255, 0.85); background: linear-gradient(180deg, #ffffff 0%, #e5e7eb 100%); color: #09090b; font-family: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
     .support-copy-btn.copied { background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%); border-color: #4ade80; color: #fff; }
-    .support-guide {
-      font-size: 0.8rem; line-height: 1.55; color: #d4d4d8; text-align: left;
-      background: rgba(239, 68, 68, 0.08); border: 1px dashed rgba(239, 68, 68, 0.42);
-      border-radius: 12px; padding: 11px 12px;
-    }
-    .support-guide strong { color: #fca5a5; }
-    .support-toast {
-      position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(18px);
-      background: #22c55e; color: #fff; padding: 9px 18px; border-radius: 999px;
-      font-size: 0.85rem; font-weight: 600; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-      opacity: 0; pointer-events: none; transition: all 0.22s ease; z-index: 120;
-    }
+    .support-guide { font-size: 0.8rem; line-height: 1.55; color: #d4d4d8; text-align: left; background: rgba(255, 255, 255, 0.03); border: 1px dashed rgba(255, 255, 255, 0.18); border-radius: 12px; padding: 11px 12px; }
+    .support-toast { position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(18px); background: #22c55e; color: #fff; padding: 9px 18px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45); opacity: 0; pointer-events: none; transition: all 0.22s ease; z-index: 120; }
     .support-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    
+    /* support-links-start */
+    .support-channel-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .support-channel-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 10px 12px; border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: linear-gradient(180deg, rgba(24, 24, 32, 0.96), rgba(12, 12, 16, 0.96));
+      color: #fff; text-decoration: none;
+      font-family: 'Space Grotesk', 'IBM Plex Sans Thai', sans-serif;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.05em;
+      transition: transform 0.2s var(--ease-bounce), background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .support-channel-btn:hover { background: #fff; color: #09090b; border-color: #fff; transform: translate3d(0, -2px, 0); }
+    .support-channel-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+    /* support-links-end */
+    /* support-end */
   </style>
 </head>
 <body>
@@ -414,17 +398,21 @@
       <div class="footer-brand">mick_2009 HUB</div>
       <div class="footer-sub">Official Community & Support</div>
       <div class="social-row">
-        <a href="https://t.me/mick_2009" class="social-btn" target="_blank" rel="noopener noreferrer">
+        <a href="https://t.me/phanto_official" class="social-btn" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
-          TELEGRAM
+          TELEGRAM ประกาศ
+        </a>
+        <a href="https://t.me/phan4" class="social-btn" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+          TELEGRAM พูดคุย
         </a>
         <a href="https://discord.gg/AmPHFy2GS3" class="social-btn" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          DISCORD
+          DISCORD กลุ่ม
         </a>
       </div>
       <div class="support-row">
-        <button type="button" class="social-btn support-btn" id="openSupportBtn">สนับสนุนผู้สร้าง</button>
+        <button type="button" class="social-btn support-btn" id="openSupportBtn">ส่งซองของขวัญ</button>
       </div>
       <div class="copyright">© 2026 mick_2009 HUB. All Rights Reserved.</div>
     </footer>
@@ -440,25 +428,36 @@
   </div>
 
 
+  <!-- support-modal-start -->
   <div class="support-modal-overlay" id="supportModal" aria-hidden="true">
     <div class="support-modal-box" role="dialog" aria-modal="true" aria-labelledby="supportModalTitle">
       <button type="button" class="support-modal-close" id="closeSupportBtn" aria-label="ปิดหน้าต่าง">✕</button>
-      <h2 class="support-modal-title" id="supportModalTitle">สนับสนุนผู้สร้าง</h2>
-      <p class="support-modal-sub">PromptPay / TrueMoney Wallet (รับได้ทุกธนาคาร)</p>
-      <div class="support-qr-wrap">
-        <img src="https://i.postimg.cc/MZ9mjP87/Receive-Money-QR-2026-12-22-17-45-19.png" alt="QR Code สนับสนุนผู้สร้าง" />
+      <h2 class="support-modal-title" id="supportModalTitle">ส่งซองของขวัญ</h2>
+      <p class="support-modal-sub">ไม่มี QR Code บนหน้าเว็บ ใช้แค่เบอร์ด้านล่าง</p>
+      <div class="gift-phone-card">
+        <div class="gift-badge">GIFT ENVELOPE</div>
+        <div class="support-phone-box">
+          <span class="support-phone-num" id="supportPhoneNum">0990937519</span>
+          <button type="button" class="support-copy-btn" id="copySupportPhoneBtn">คัดลอกเบอร์</button>
+        </div>
       </div>
-      <div class="support-phone-box">
-        <span class="support-phone-num" id="supportPhoneNum">0990937519</span>
-        <button type="button" class="support-copy-btn" id="copySupportPhoneBtn">คัดลอกเบอร์</button>
+      <div class="support-channel-row">
+        <a href="https://t.me/mick_2009" class="support-channel-btn" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+          ส่งลิงก์ Telegram
+        </a>
+        <a href="https://discord.gg/mHXCgvu8" class="support-channel-btn" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          ส่งลิงก์ Discord
+        </a>
       </div>
       <div class="support-guide">
-        ก่อนกดยืนยันโอนเงิน สามารถพิมพ์ <strong>Username TikTok / Discord</strong> ลงในช่อง <strong>"ข้อความถึงผู้รับเงิน"</strong> (หรือบันทึกช่วยจำ) เพื่อทางเราจะนำไปขอบคุณครับ<br />
-        <span style="color:#9ca3af;">*แนะนำพิมพ์สั้น ๆ เช่น TT: @ชื่อ / DC: ชื่อ</span>
+        กดคัดลอกเบอร์แล้วไปแปะในซอง หรือกดปุ่มด้านบนเพื่อส่งลิงก์ซองผ่าน <strong>Telegram / Discord</strong> พร้อมใส่ <strong>Username</strong> เพื่อนำไปขอบคุณครับ
       </div>
     </div>
   </div>
   <div class="support-toast" id="supportToast">คัดลอกเบอร์แล้ว!</div>
+  <!-- support-modal-end -->
 
   <script>
     const products = [
@@ -744,6 +743,8 @@
       });
     });
 
+
+    // support-js-start
     const openSupportBtn = document.getElementById("openSupportBtn");
     const closeSupportBtn = document.getElementById("closeSupportBtn");
     const supportModal = document.getElementById("supportModal");
@@ -793,6 +794,7 @@
         }
       });
     }
+    // support-js-end
 
     searchInput.addEventListener("input", renderProducts);
 
